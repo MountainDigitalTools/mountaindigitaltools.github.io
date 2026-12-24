@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>CSV column check | Mountain Digital Tools</title>
+<meta name="description" content="Compare CSV column names, spot duplicates and find changed column order in your browser. No file upload.">
+<link rel="stylesheet" href="style.css"><script src="columns.js" defer></script></head>
+<body><header><b aria-hidden="true">▲</b> Mountain Digital Tools <a href="#help">Help &amp; privacy</a></header>
+<main><small>DATA TOOLS &nbsp; / &nbsp; 01</small><h1>Check your CSV columns</h1>
+<p>Paste the header row from your template and the one from your export. Leave customer records out.</p>
+<section><div class="pair"><label>Template header<textarea autocomplete="off" spellcheck="false" id="target" maxlength="12000" placeholder="sku,product,price"></textarea></label>
+<label>Export header<textarea autocomplete="off" spellcheck="false" id="actual" maxlength="12000" placeholder="sku,product,cost"></textarea></label></div>
+<div class="actions"><button id="run">Compare columns</button><button id="sample">Try an example</button><button id="reset">Clear</button></div>
+<output aria-live="polite" id="result">Ready for two comma-separated rows.</output></section>
+<h2>Before you import</h2><p>Names are case-sensitive. Spaces count. Double quotes can protect commas inside a column name. A match only confirms the headers. Check the data types and values separately.</p>
+<details id="help" open><summary>Support, privacy and development</summary>
+<p>This free tool processes text in this tab. It sets no cookies and sends no input to a server. The hosting provider may receive normal page requests. Clear the fields when finished.</p>
+<p>If a result looks wrong, try the example, then reproduce the issue with fictional column names. Do not share confidential records. Direct support is pending setup.</p>
+<p>Mountain Digital Tools uses substantial AI assistance for code and documentation. The project owner is responsible for releases. Version 1.0 checks single-line CSV headers only.</p>
+</details></main><footer>Mountain Digital Tools &nbsp; / &nbsp; Free browser utility</footer></body></html>
