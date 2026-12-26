@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Practice spotting a repeated order line without dropping another item in the same order. Compare line IDs, quantities and amounts.">
+<title>Why one CSV order appears on multiple rows | Mountain Digital Tools</title>
+<style>
+*{box-sizing:border-box}body{--ink:#122e3b;--tone:#07665c;--tint:#e3f6ee;--paper:#fcfbf7;background:var(--paper);color:var(--ink);font:1rem/1.54 system-ui,sans-serif;margin:0}main,footer,header{width:min(1170px,92%);margin:auto}header,footer,.spread,.brand{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #ccd8d6}a{color:var(--tone);text-underline-offset:4px}a:hover{text-decoration-thickness:3px}.brand{font-weight:800;letter-spacing:-.03em;gap:.65em}.label,th{font:bold .76rem/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.label{color:var(--tone)}.hero{display:grid;grid-template-columns: .87fr 1.13fr;gap:5%;padding:64px 0;align-items:center}h1{font:normal clamp(2.75rem,5vw,4.65rem)/1.01 Georgia,serif;letter-spacing:-.045em;margin:.35em 0}h1 em{color:var(--tone)}h2{font-size:1.36rem;line-height:1.25;margin:.4rem 0;letter-spacing:-.025em}p{margin:.7rem 0 1.15rem}.intro{font-size:1.07rem;max-width:45ch}button,.action{display:inline-block;cursor:pointer;border-radius:9px;font:600 .96rem system-ui;padding:13px 18px;background:var(--tone);border:1px solid var(--tone);color:white;text-decoration:none}button:hover,.action:hover{filter:brightness(.92)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ef9120;outline-offset:4px}.reset{padding:6px 10px;background:transparent;color:var(--tone);font-size:.85rem}.panel{background:white;box-shadow:0 16px 48px #142d3810;border:1px solid #cad6d3;border-radius:19px;padding:clamp(14px,2.1vw,30px);min-width:0}.scroll{overflow:auto;margin-top:1rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:left;padding:.68rem .35rem;border-bottom:1px solid #e4e9e6}th{color:#4c616b}td:last-child,th:last-child{text-align:right}input{accent-color:var(--tone);width:19px;height:19px;vertical-align:middle}tr:has(:checked){background:var(--tint)}.number{font-size:1.65rem;font-weight:740;letter-spacing:-.04em}.result{padding:15px;background:var(--tint);border-radius:11px;margin-top:18px}.result p{margin:.55rem 0 0}fieldset{border:0;margin:14px 0 0;padding:0}label{display:inline-flex;align-items:center;padding:.45rem .6rem .45rem 0;gap:.3rem;cursor:pointer}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;border-top:1px solid #ccd8d6;padding:32px 0}.notes h2{font-size:1.13rem}.notes p,footer{font-size:.93rem}footer{padding:22px 0 36px;border-top:1px solid #ccd8d6}small{display:block;color:#49616c;margin-top:.65rem}.below{padding:1rem 0 2rem}
+@media(max-width:900px){.hero,.notes{grid-template-columns:1fr;gap:1.4rem}.hero{padding:32px 0}.intro{max-width:64ch}.notes p{margin:5px 0}header{padding:16px 0}}@media(max-width:500px){table{font-size:.83rem}th{font-size:.65rem}.panel{padding:13px}.spread{gap:.35rem}td,th{padding:.65rem .2rem}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="37" height="28" viewBox="0 0 37 28" aria-hidden="true"><path fill="currentColor" d="M0 27 14 1l14 26z"/><path fill="var(--tone)" d="M14 27 26 7l11 20z"/></svg>Mountain Digital Tools</div><span class="label">Online retail</span></header>
+<main>
+<div class="hero">
+<section><span class="label">Field exercise &nbsp; / &nbsp; 01</span><h1>One order.<br>Three rows.<br><em>What stays?</em></h1><p class="intro">The shop receipt says $33 before tax and shipping. A second import added a line to this example. Uncheck the extra row and keep every item the customer ordered.</p>
+<a class="action" href="https://mountaindigitaltools.github.io/" rel="noreferrer">Compare your CSV headers &nbsp; ↗</a><small>The free header tool checks column names only.</small></section>
+<section class="panel" aria-labelledby="exercise"><div class="spread"><span class="label">Practice data &nbsp; / &nbsp; USD</span><button class="reset" id="reset" type="button">Reset</button></div>
+<h2 id="exercise">Which lines belong in order 701?</h2>
+<div class="scroll"><table aria-label="Order 701 receipt lines"><thead><tr><th>Keep</th><th>Line ID</th><th>Item</th><th>Qty</th><th>Total</th></tr></thead><tbody>
+<tr><td><input type="checkbox" id="a" checked aria-label="Keep first mug row"></td><td>L01</td><td>Mug</td><td>2</td><td>$24</td></tr>
+<tr><td><input type="checkbox" id="b" checked aria-label="Keep notebook row"></td><td>L02</td><td>Notebook</td><td>1</td><td>$9</td></tr>
+<tr><td><input type="checkbox" id="c" checked aria-label="Keep second mug row"></td><td>L01</td><td>Mug</td><td>2</td><td>$24</td></tr>
+</tbody></table></div><small>Each line ID is unique within the original shop receipt.</small>
+<div class="result" role="status" aria-live="polite" aria-atomic="true"><div class="spread"><strong>Selected subtotal</strong><output class="number" id="amount">$57.00</output></div><p id="feedback">The subtotal is $24 too high. Compare the two mug lines.</p></div>
+<noscript>Enable JavaScript to change this example. The checklist below works without it.</noscript></section>
+</div>
+<section class="notes" aria-label="Checklist"><article><h2>01 / Keep line items</h2><p>An order can contain several products. Group by order number to count orders. Preserve separate lines to count items.</p></article>
+<article><h2>02 / Check a second key</h2><p>Compare line IDs within each order. If the export lacks stable IDs, check the original receipt before setting a row aside.</p></article>
+<article><h2>03 / Verify totals</h2><p>Reconcile quantities and line totals first. Account separately for discounts, shipping, tax and refunds. Keep the raw export.</p></article></section>
+</main>
+<footer><span>Synthetic examples only. No tracking, uploads or account.</span><a href="https://mountaindigitaltools.github.io/csv-challenges.html#order" rel="noreferrer">Try a different exercise →</a></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const amount=byId('amount'), feedback=byId('feedback');
+const money=cents=>'$'+(cents/100).toFixed(2);
+const rows=['a','b','c'].map(byId);
+function render(){
+ const [a,b,c]=rows.map(r=>Number(r.checked));
+ const cents=2400*(a+c)+900*b;
+ amount.textContent=money(cents);
+ feedback.textContent=(a+c===1&&b===1)?'Receipt matched. Two mugs and one notebook remain. The order number repeats legitimately.':(a+c===2)?'Line L01 is counted twice. Keep one mug row and the notebook.':(!a&&!c)?'The mugs are missing. Keep one row for line L01.':'The notebook has its own line ID. Keep L02 as well.';
+}
+rows.forEach(r=>r.addEventListener('change',render));
+byId('reset').addEventListener('click',()=>{rows.forEach(r=>r.checked=true);render()});
+render();
+</script>
+</body></html>

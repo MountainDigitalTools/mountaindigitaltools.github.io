@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Test a supplier ledger against one invoice. Learn how to distinguish two installments, a repeated export and a possible extra payment.">
+<title>Duplicate payment or split invoice? Check a sample ledger | Mountain Digital Tools</title>
+<style>
+*{box-sizing:border-box}body{--ink:#122e3b;--tone:#883b27;--tint:#ffefdf;--paper:#fcfbf7;background:var(--paper);color:var(--ink);font:1rem/1.54 system-ui,sans-serif;margin:0}main,footer,header{width:min(1170px,92%);margin:auto}header,footer,.spread,.brand{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #ccd8d6}a{color:var(--tone);text-underline-offset:4px}a:hover{text-decoration-thickness:3px}.brand{font-weight:800;letter-spacing:-.03em;gap:.65em}.label,th{font:bold .76rem/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.label{color:var(--tone)}.hero{display:grid;grid-template-columns: .87fr 1.13fr;gap:5%;padding:64px 0;align-items:center}h1{font:normal clamp(2.75rem,5vw,4.65rem)/1.01 Georgia,serif;letter-spacing:-.045em;margin:.35em 0}h1 em{color:var(--tone)}h2{font-size:1.36rem;line-height:1.25;margin:.4rem 0;letter-spacing:-.025em}p{margin:.7rem 0 1.15rem}.intro{font-size:1.07rem;max-width:45ch}button,.action{display:inline-block;cursor:pointer;border-radius:9px;font:600 .96rem system-ui;padding:13px 18px;background:var(--tone);border:1px solid var(--tone);color:white;text-decoration:none}button:hover,.action:hover{filter:brightness(.92)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ef9120;outline-offset:4px}.reset{padding:6px 10px;background:transparent;color:var(--tone);font-size:.85rem}.panel{background:white;box-shadow:0 16px 48px #142d3810;border:1px solid #cad6d3;border-radius:19px;padding:clamp(14px,2.1vw,30px);min-width:0}.scroll{overflow:auto;margin-top:1rem}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:left;padding:.68rem .35rem;border-bottom:1px solid #e4e9e6}th{color:#4c616b}td:last-child,th:last-child{text-align:right}input{accent-color:var(--tone);width:19px;height:19px;vertical-align:middle}tr:has(:checked){background:var(--tint)}.number{font-size:1.65rem;font-weight:740;letter-spacing:-.04em}.result{padding:15px;background:var(--tint);border-radius:11px;margin-top:18px}.result p{margin:.55rem 0 0}fieldset{border:0;margin:14px 0 0;padding:0}label{display:inline-flex;align-items:center;padding:.45rem .6rem .45rem 0;gap:.3rem;cursor:pointer}.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;border-top:1px solid #ccd8d6;padding:32px 0}.notes h2{font-size:1.13rem}.notes p,footer{font-size:.93rem}footer{padding:22px 0 36px;border-top:1px solid #ccd8d6}small{display:block;color:#49616c;margin-top:.65rem}.below{padding:1rem 0 2rem}
+@media(max-width:900px){.hero,.notes{grid-template-columns:1fr;gap:1.4rem}.hero{padding:32px 0}.intro{max-width:64ch}.notes p{margin:5px 0}header{padding:16px 0}}@media(max-width:500px){table{font-size:.83rem}th{font-size:.65rem}.panel{padding:13px}.spread{gap:.35rem}td,th{padding:.65rem .2rem}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="37" height="28" viewBox="0 0 37 28" aria-hidden="true"><path fill="currentColor" d="M0 27 14 1l14 26z"/><path fill="var(--tone)" d="M14 27 26 7l11 20z"/></svg>Mountain Digital Tools</div><span class="label">Accounts payable</span></header>
+<main>
+<div class="hero">
+<section><span class="label">Field exercise &nbsp; / &nbsp; 02</span><h1>Two payments.<br><em>One invoice?</em></h1><p class="intro">Cedar Supply billed $480 for invoice 0081. Switch between three bank exports to see why a repeated invoice number alone cannot tell you whether money moved twice.</p>
+<a class="action" href="https://mountaindigitaltools.github.io/duplicate-invoice-checker.html" rel="noreferrer">Check invoice payments &nbsp; ↗</a><small>Open the free Mountain invoice checker.</small></section>
+<section class="panel" aria-labelledby="exercise"><div class="spread"><span class="label">Practice data &nbsp; / &nbsp; USD</span><button class="reset" id="reset" type="button">Reset</button></div>
+<h2 id="exercise">Reconcile Cedar Supply · 0081</h2>
+<fieldset><legend>Choose a bank export</legend>
+<label><input name="case" id="split" type="radio" checked>Split</label>
+<label><input name="case" id="repeat" type="radio">Repeated row</label>
+<label><input name="case" id="extra" type="radio">Extra transfer</label></fieldset>
+<div class="scroll"><table aria-label="Posted transfers for Cedar Supply, invoice 0081"><thead><tr><th>Transfer ID</th><th>Posted</th><th>Debit</th></tr></thead><tbody>
+<tr><td>TX41</td><td>Apr 8</td><td id="first">$300.00</td></tr>
+<tr><td id="transfer">TX42</td><td id="date">Apr 9</td><td id="second">$180.00</td></tr>
+</tbody></table></div><small>For this exercise every posted transfer has one unique bank ID.</small>
+<div class="result" role="status" aria-live="polite" aria-atomic="true"><div class="spread"><strong>Total by unique bank ID</strong><output class="number" id="amount">$480.00</output></div><p id="feedback">Both transfers together settle the invoice.</p></div>
+<noscript>Enable JavaScript to change this example. The checklist below works without it.</noscript></section>
+</div>
+<section class="notes" aria-label="Checklist"><article><h2>01 / Match the supplier</h2><p>Use supplier plus invoice ID, keeping leading zeros intact. Different suppliers may both issue invoice 0081.</p></article>
+<article><h2>02 / Verify the bank event</h2><p>Check the original statement for distinct posted transfer IDs, reversals and payment allocations. Keep unresolved entries for review.</p></article>
+<article><h2>03 / Preserve the trail</h2><p>A suspected overpayment needs corroboration. Save the untouched export alongside the reconciled copy and document each adjustment.</p></article></section>
+</main>
+<footer><span>Synthetic examples only. No tracking, uploads or account.</span><a href="https://mountaindigitaltools.github.io/csv-challenges.html#invoice" rel="noreferrer">Try a different exercise →</a></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const amount=byId('amount'), feedback=byId('feedback');
+const money=cents=>'$'+(cents/100).toFixed(2);
+const cases=['split','repeat','extra'].map(byId);
+function render(){
+ const repeated=byId('repeat').checked,split=byId('split').checked;
+ const first=split?30000:48000,second=split?18000:48000;
+ byId('first').textContent=money(first);
+ byId('second').textContent=money(second);
+ byId('transfer').textContent=repeated?'TX41':'TX42';
+ byId('date').textContent=repeated?'Apr 8':'Apr 9';
+ amount.textContent=money(first+(repeated?0:second));
+ feedback.textContent=split?'Exact match. Two installments add up to the $480 bill.':repeated?'One bank event appears twice. The raw rows total $960, but TX41 accounts for only $480. Verify against the statement.':'Two distinct transfers total $960. Review the $480 difference for other allocations or reversals before concluding there was an overpayment.';
+}
+cases.forEach(r=>r.addEventListener('change',render));
+byId('reset').addEventListener('click',()=>{byId('split').checked=true;byId('repeat').checked=false;byId('extra').checked=false;render()});
+render();
+</script>
+</body></html>

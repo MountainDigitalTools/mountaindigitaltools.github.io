@@ -1,3 +1,6 @@
 https://mountaindigitaltools.github.io/
 https://mountaindigitaltools.github.io/duplicate-invoice-checker.html
 https://mountaindigitaltools.github.io/csv-challenges.html
+https://mountaindigitaltools.github.io/desktop.html
+https://mountaindigitaltools.github.io/orders200.html
+https://mountaindigitaltools.github.io/invoices200.html
