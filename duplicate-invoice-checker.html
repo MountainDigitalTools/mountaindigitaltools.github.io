@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Free duplicate invoice checker and CSV reconciliation | Mountain Digital Tools</title>
+<meta name="description" content="Paste invoice and payment CSV rows to find possible double charges, missing payments and conflicting totals. Free and local, with no upload or sign-up.">
+<link rel="canonical" href="https://mountaindigitaltools.github.io/duplicate-invoice-checker.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5eb;color:#153e38;font:16px/1.55 system-ui,sans-serif}
+main{margin:auto;width:min(980px,90vw);padding:2rem 0}
+header,footer,.actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+header,footer{border-bottom:1px solid #b1c5bb;padding-bottom:1rem}
+.brand{font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.brand:before{content:"▲";color:#cd5529;margin-right:.5em}
+.badge{background:#dfecde;padding:.3em .8em;border-radius:24px;font-size:14px}
+h1{font:clamp(35px,6vw,64px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:.58em 0 .28em}
+h2{font-size:19px;margin:0}
+p{max-width:72ch}
+.inputs,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1rem;margin:1.4rem 0 1rem}
+textarea{display:block;width:100%;padding:1em;resize:vertical;font:16px/1.55 monospace;border:1px solid #94aaa4;border-radius:12px;color:inherit;background:#fffefa;margin-top:.5rem}
+label{font-weight:650}
+button{background:transparent;border:1px solid #246258;border-radius:9px;padding:.65em 1em;font:inherit;color:inherit;cursor:pointer}
+button:hover{background:#d9e7dc}
+button.primary{background:#15594c;color:white;padding-inline:2em}
+button.primary:hover{background:#0d4038}
+.actions{justify-content:flex-start}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:.8rem 0}
+.stats div{background:#244c46;border-radius:12px;padding:1rem}
+.stats b{display:block;font-size:clamp(20px,3vw,29px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#results{margin:1.4rem 0;padding:clamp(14px,3vw,26px);background:#103b35;color:white;border-radius:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 monospace;max-height:40vh;overflow:auto;padding:1rem;border:1px solid #54776e;border-radius:10px}
+input{display:block;width:100%;accent-color:#f4bf74}
+output{font-weight:700;color:#ffd38c}
+#message{font-weight:600;color:#854318}
+summary{cursor:pointer;padding:.7em 0;font-weight:600}
+footer{margin-top:2rem;border-top:1px solid #b1c5bb;border-bottom:0;font-size:14px}
+:focus-visible{outline:3px solid #de773f;outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">Mountain Digital Tools</span><span class="badge">Free · Runs in your browser</span></header>
+<h1>Did you pay an invoice twice?</h1>
+<p>Find repeated invoice rows, then compare them with your payment records. Try the example first or replace it with data from one vendor and one billing period.</p>
+<details><summary>CSV format and privacy</summary>
+<p>Use two unquoted comma-separated columns headed <code>invoice,amount</code>. Enter one row per invoice or payment in USD. Use positive or zero amounts without currency signs or thousands separators. Use letters, digits, dots, dashes, slashes and underscores for IDs. Leading zeros and letter case matter.</p>
+<p>Up to 5,000 rows and 100,000 characters per box. Paste IDs and amounts only. This tool processes entries locally, with no uploads, analytics or browser storage by the tool. Your browser may retain form history. Clear the example before adding your records.</p></details>
+<div class="inputs">
+<label for="invoices">Invoices · Required<textarea id="invoices" rows="7" autocomplete="off" spellcheck="false" autocapitalize="off">invoice,amount
+0012,45.00
+0012,45
+12,8
+0044,12
+0044,14</textarea></label>
+<label for="payments">Payments · Optional<textarea id="payments" rows="7" autocomplete="off" spellcheck="false" autocapitalize="off">invoice,amount
+0012,45
+0012,45
+12,5
+0100,10</textarea></label>
+</div>
+<div class="actions"><button class="primary" id="run">Check invoices</button><button id="clear">Clear both</button><button id="sample">Restore example</button></div>
+<p id="message" role="status">Sample data · Check the invoices to see which entries need review.</p>
+<section id="results" hidden aria-labelledby="heading">
+<h2 id="heading">Review before changing any records</h2>
+<div class="stats"><div>Invoiced rows<b id="gross"></b></div><div>Possible repeats<b id="repeat"></b></div><div>Above invoice<b id="excess"></b></div></div>
+<p id="summary"></p>
+<pre tabindex="0" id="detail" aria-label="Exceptions"></pre>
+<label for="share">What if <output id="rate"></output> of <span id="basis"></span> could be recovered?</label>
+<input id="share" type="range" min="0" max="100" step="5" value="50">
+<p>Illustrative recovery <output id="saving"></output>. This scenario assumes one valid invoice per ID. It never adds repeated rows to payment differences.</p>
+</section>
+<details><summary>How are differences calculated?</summary>
+<p>Repeated identical amounts count once per ID when matching payments. The possible repeat total sums only the extra copies. Conflicting invoice amounts are excluded from both estimates. Payments with the same ID are added together, including partial payments. Amounts above the single invoice value appear under “Above invoice”.</p>
+<p>Missing IDs, credits, installments, reused numbers and legitimate line items can change the conclusion. Verify every exception against the source documents. These estimates do not establish a duplicate payment or guaranteed savings.</p></details>
+<footer><p>Mountain Digital Tools · Invoice and expense review<br>Save this page as HTML to use it offline. No account required.</p></footer>
+</main>
+<script>
+"use strict";
+function parseCSV(text,name){
+  const lines=text.trim().split(/\r?\n/);
+  if(text.length>100000||lines.length>5001)throw Error(name+" exceeds 5,000 rows or 100,000 characters.");
+  if(!/^invoice\s*,\s*amount$/i.test(lines.shift())||!lines.length)throw Error(name+" needs the header invoice,amount and at least one row.");
+  const map=new Map();
+  let total=0;
+  lines.forEach((line,i)=>{
+    const fields=line.split(",").map(x=>x.trim()),[id,amount]=fields;
+    if(fields.length!==2||!/^[-A-Za-z0-9_./]{1,64}$/.test(id)||!/^\d{1,8}(\.\d{1,2})?$/.test(amount))throw Error(name+" line "+(i+2)+" needs a valid ID and a USD amount with up to two decimal places.");
+    const [d,f=""]=amount.split("."), cents=Number(d)*100+Number(f.padEnd(2,"0"));
+    total+=cents;
+    if(!map.has(id))map.set(id,{first:cents,sum:0,lines:[],conflict:false});
+    const row=map.get(id);
+    row.sum+=cents;
+    row.conflict ||= row.first!==cents;
+    row.lines.push(i+2);
+  });
+  return {map,total};
+}
+const usd=c=>(c/100).toLocaleString("en-US",{style:"currency",currency:"USD"});
+function reconcile(invoices,payments){
+  const bill=parseCSV(invoices,"Invoices"), paid=payments.trim()?parseCSV(payments,"Payments"):null;
+  const detail=[];
+  let repeat=0,excess=0,conflicts=0,matched=0;
+  for(const [id,row] of bill.map){
+    const lines=row.lines.join(", ");
+    if(row.conflict){
+      conflicts++;
+      detail.push(id+" · conflicting invoices on lines "+lines+" · excluded");
+      continue;
+    }
+    if(row.lines.length>1){
+      repeat+=row.sum-row.first;
+      detail.push(id+" · possible repeat on invoice lines "+lines+" · "+usd(row.sum-row.first));
+    }
+    if(!paid)continue;
+    const p=paid.map.get(id);
+    if(!p){detail.push(id+" · missing payment");continue}
+    const diff=p.sum-row.first;
+    if(diff>0)excess+=diff;
+    if(diff===0)matched++;
+    else detail.push(id+(diff>0?" · above invoice ":" · below invoice ")+usd(Math.abs(diff))+" · payment lines "+p.lines.join(", "));
+  }
+  if(paid)for(const [id,row] of paid.map)if(!bill.map.has(id))detail.push(id+" · no matching invoice · "+usd(row.sum));
+  return {gross:bill.total,repeat,excess:paid?excess:null,conflicts,matched,detail};
+}
+const el=id=>document.getElementById(id), a=el("invoices"), b=el("payments");
+let basis=0;
+function estimate(){
+  const share=Number(el("share").value);
+  el("rate").textContent=share+"%";
+  el("saving").textContent=usd(Math.round(basis*share/100));
+}
+el("share").oninput=estimate;
+function reset(){
+  basis=0;
+  el("results").hidden=true;
+  for(const id of ["gross","repeat","excess","summary","detail","saving"])el(id).textContent="";
+  el("message").textContent="Run the check to update results.";
+}
+a.oninput=b.oninput=reset;
+el("run").onclick=()=>{
+  reset();
+  try{
+    if((a.value===a.defaultValue)!==(b.value===b.defaultValue)&&b.value.trim())throw Error("Clear both sample boxes before mixing in your own records.");
+    const r=reconcile(a.value,b.value);
+    el("gross").textContent=usd(r.gross);
+    el("repeat").textContent=usd(r.repeat);
+    el("excess").textContent=r.excess===null?"No payments":usd(r.excess);
+    el("summary").textContent=r.conflicts+" conflicting IDs excluded."+(r.excess===null?"":" "+r.matched+" IDs balance.");
+    el("detail").textContent=r.detail.join("\n")||"No exceptions found in these rows.";
+    basis=r.excess??r.repeat;
+    el("basis").textContent=r.excess===null?"possible repeat amounts":"payments above invoice";
+    estimate();
+    el("message").textContent="Check complete. Review the exceptions below.";
+    el("results").hidden=false;
+  }catch(e){el("message").textContent=e.message}
+};
+el("clear").onclick=()=>{a.value=b.value="";reset();el("message").textContent="Cleared.";a.focus()};
+el("sample").onclick=()=>{a.value=a.defaultValue;b.value=b.defaultValue;reset();el("run").click()};
+</script>
+</body></html>
