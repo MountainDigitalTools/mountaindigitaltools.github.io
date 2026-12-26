@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Three free CSV practice challenges for small shops | Mountain Digital Tools</title>
+<meta name="description" content="Spot a repeated order line, find an invoice overpayment and reconcile a stock count in three short spreadsheet puzzles. Get instant explanations with no uploads.">
+<link rel="canonical" href="https://mountaindigitaltools.github.io/csv-challenges.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5eb;color:#153e38;font:17px/1.5 system-ui,sans-serif}
+main{width:min(100% - 32px,780px);margin:auto;padding:24px 0 48px}
+a{color:#165849;text-underline-offset:.22em}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+header,footer{border-bottom:1px solid #a3b8ac;font-size:14px;padding:0 0 16px}
+header a{font-weight:750;text-decoration:none;letter-spacing:.07em;text-transform:uppercase}
+header a:before{content:"▲ ";color:#be4b24}
+h1,h2{font-family:Georgia,serif;line-height:1.06;font-weight:400;letter-spacing:-.034em}
+h1{font-size:clamp(42px,8vw,75px);margin:34px 0 14px;max-width:17ch}
+h2{font-size:clamp(31px,5vw,45px);margin:14px 0}
+p{margin:12px 0}
+nav{justify-content:flex-start;gap:8px;margin:24px 0}
+nav a,label{font-weight:600;border-radius:28px;padding:11px 17px;background:#e0ecde;cursor:pointer;text-decoration:none}
+nav a:hover,label:hover{background:#c6decd}
+section{border:1px solid #d2dece;padding:clamp(18px,5vw,36px);margin:20px 0;background:white;border-radius:22px;scroll-margin-top:15px}
+section:target{border-color:#245f52}
+small{color:#93421e;text-transform:uppercase;letter-spacing:.14em;font-weight:750}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 0;border-bottom:1px solid #d2dece;text-align:left}
+th{font-size:.86em}
+th:last-child,td:last-child{text-align:right}
+fieldset{margin:20px 0 0;padding:0;border:0;min-width:0}
+legend{font-weight:650;padding:0 0 12px}
+input{position:absolute;opacity:0}
+label{display:inline-block;margin:0 4px 8px 0}
+input:focus-visible+label,a:focus-visible{outline:3px solid #ba4c00;outline-offset:3px}
+input:checked+label{background:#153e38;color:white}
+output{display:none;background:#fff1cc;padding:14px;margin:6px 0 0;border-radius:10px}
+output.right{background:#deedde}
+input:checked+label+output{display:block}
+fieldset{display:flex;flex-wrap:wrap}
+output{order:1;width:100%}
+section>a{display:inline-block;margin-top:18px}
+aside{background:#153e38;color:#fff;padding:22px;border-radius:20px}
+aside a{color:#fff}
+footer{border:0;margin-top:22px}
+@media(max-width:440px){body{font-size:16px}nav a,label{padding:11px 12px}}
+</style>
+</head>
+<body><main>
+<header><a href="/">Mountain Digital Tools</a><span>3 free exercises</span></header>
+<h1>Can you spot the spreadsheet mistake?</h1>
+<p>Try three tiny shop records. Pick a total to see how to check your answer. All examples are fictional. Your choices stay in this page.</p>
+<nav aria-label="Choose a challenge"><a href="#order">Orders</a><a href="#invoice">Invoices</a><a href="#inventory">Stock</a></nav>
+<section id="order">
+<small>01 / Orders</small>
+<h2>Can you find the extra $9?</h2>
+<p>Order 0012 totals $22 in your CSV. The packing slip confirms one pen and one pad, with no tax or shipping.</p>
+<table aria-label="Order export"><thead><tr><th>Order</th><th>Item</th><th>Line total</th></tr></thead>
+<tbody><tr><td>0012</td><td>Pen</td><td>$9</td></tr><tr><td>0012</td><td>Pen</td><td>$9</td></tr><tr><td>0012</td><td>Pad</td><td>$4</td></tr></tbody></table>
+<fieldset><legend>What is the corrected order total?</legend>
+<input type="radio" name="o" id="o1"><label for="o1">$9</label><output>That keeps one pen. The packing slip also confirms a pad.</output>
+<input type="radio" name="o" id="o2"><label for="o2">$13</label><output class="right"><strong>Correct.</strong> One $9 pen plus one $4 pad makes $13. Check repeated lines against the slip before removing one. A shared order ID alone can be perfectly valid.</output>
+<input type="radio" name="o" id="o3"><label for="o3">$18</label><output>That counts two pens. Compare the quantities on the packing slip.</output></fieldset>
+<a href="#invoice">Next, check a payment →</a>
+</section>
+<section id="invoice">
+<small>02 / Invoices</small>
+<h2>Did a supplier get paid twice?</h2>
+<p>One supplier sent two invoices. The payment ledger shows three completed transfers and no refunds or credits.</p>
+<table aria-label="Supplier invoice totals and transfers"><thead><tr><th>Invoice</th><th>Billed</th><th>Transfers</th></tr></thead>
+<tbody><tr><td>B14</td><td>$45</td><td>$45 + $45</td></tr><tr><td>B15</td><td>$30</td><td>$30</td></tr></tbody></table>
+<fieldset><legend>How much was paid in excess?</legend>
+<input type="radio" name="i" id="i1"><label for="i1">$30</label><output>B15 balances. Check both payments against B14.</output>
+<input type="radio" name="i" id="i2"><label for="i2">$75</label><output>That is the total billed. Subtract it from the sum of the transfers.</output>
+<input type="radio" name="i" id="i3"><label for="i3">$45</label><output class="right"><strong>Correct.</strong> $120 transferred minus $75 billed leaves $45. Group payments by supplier and invoice, then compare each subtotal with the original bill.</output></fieldset>
+<a href="/duplicate-invoice-checker.html">Try the free invoice checker →</a><br>
+<a href="#inventory">Next, count stock →</a>
+</section>
+<section id="inventory">
+<small>03 / Inventory</small>
+<h2>How many pads are missing?</h2>
+<p>You count 16 pads at closing. The shop recorded only these movements today.</p>
+<table aria-label="Stock movements"><thead><tr><th>Record</th><th>Pads</th></tr></thead>
+<tbody><tr><td>At opening</td><td>20</td></tr><tr><td>Delivery received</td><td>+8</td></tr><tr><td>Sales shipped</td><td>−9</td></tr></tbody></table>
+<fieldset><legend>How far below expected stock is the count?</legend>
+<input type="radio" name="s" id="s1"><label for="s1">3 pads</label><output class="right"><strong>Correct.</strong> 20 + 8 − 9 = 19 expected. The count is 3 short. Recount and check for unrecorded movements before adjusting the file.</output>
+<input type="radio" name="s" id="s2"><label for="s2">4 pads</label><output>That compares closing stock to opening stock. Include the delivery and shipments.</output>
+<input type="radio" name="s" id="s3"><label for="s3">19 pads</label><output>That is the expected quantity. Compare it with the physical count of 16.</output></fieldset>
+<a href="#order">Review order lines →</a>
+</section>
+<aside id="tools"><strong>Checking an export of your own?</strong>
+<p><a href="/">Compare CSV headers for free</a> or <a href="/duplicate-invoice-checker.html">check invoice payments</a>.</p>
+<p>Keep a copy of the original file and test your changes on a sample first.</p></aside>
+<footer><span>No sign-up, uploads or tracking scripts.</span><a href="#order">Back to the exercises ↑</a></footer>
+</main></body></html>
