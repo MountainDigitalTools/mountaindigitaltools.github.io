@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Purchase order vs invoice checker &amp; inventory margin calculator | Mountain</title>
+<link rel="canonical" href="https://mountaindigitaltools.github.io/purchase-margin/">
+<meta name="description" content="Find a $10 supplier invoice discrepancy, compare quantity and price changes, and calculate gross margin and markup. Free local calculator for one product at a time.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;padding:18px clamp(14px,4vw,46px);background:#f9f7ee;color:#103733;font:17px/1.5 system-ui}header,.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:13px;font-weight:800;letter-spacing:2px;border-bottom:2px solid;padding:10px 0 18px}
+a{color:#125249;text-underline-offset:4px}h1{font-size:clamp(36px,6vw,66px);line-height:1.02;max-width:800px;letter-spacing:-.05em;margin:48px 0 16px}
+p{max-width:740px}h2{font-size:23px;letter-spacing:-.025em;margin:12px 0}small{font-size:14px;display:block}
+button,input{font:inherit;color:inherit}button{border:1px solid;padding:10px 16px;background:transparent;border-radius:24px;cursor:pointer}
+button:hover{background:#d0ead9}*:focus-visible{outline:3px solid #ad480e;outline-offset:3px}button[aria-pressed=true]{background:#143c35;color:white}
+.pad{padding:clamp(12px,3vw,26px);border-radius:20px;background:#e5ecdf;margin:25px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,226px),1fr));gap:15px}fieldset{margin:0;padding:12px;border-radius:12px;border:1px solid #a2b9a9;min-width:0}
+legend{font-weight:700;padding:0 7px}label{display:block;font-size:15px;margin-bottom:9px}
+input{display:block;width:100%;background:#fff;border:1px solid #719087;border-radius:9px;color:#143932;padding:10px;font-size:18px;font-variant-numeric:tabular-nums}
+input:invalid{border:2px solid #b63e11}.case{margin:15px 0;font-size:16px}.result{background:#103733;color:#fff;border-radius:14px;padding:20px;margin-top:14px;overflow-wrap:anywhere}
+.result b{display:block;color:#b9f2d0;font-size:clamp(20px,3vw,29px);line-height:1.35}
+.result p{margin-bottom:0}.scroll{overflow:auto}table{font-size:16px;width:100%;text-align:left;border-collapse:collapse;min-width:390px;font-variant-numeric:tabular-nums}th,td{padding:13px 8px;border-bottom:1px solid #b6c5b3}
+td,thead th:not(:first-child){text-align:right}#err{font-weight:700;color:#972b0c}details{margin:18px 0}summary{font-weight:bold;cursor:pointer}.card{padding:18px;background:#fff;border:1px solid #c9d4c6;border-radius:16px}.card b{font-size:20px}
+footer{margin:30px 0;border-top:1px solid;padding:16px 0}.card a{display:inline-block;padding:7px 0}h2 span{color:#49675c}
+</style>
+<header><span>▲ MOUNTAIN</span><span>FREE WORKSHEET &nbsp; / &nbsp; USD</span></header>
+<main>
+<h1>Why did the invoice change?</h1>
+<p>Check one purchase order line against the bill. See what changed in units, unit cost and gross margin. Use a practice case or type your own numbers. Calculations stay in this tab.</p>
+<div class="pad">
+<div class="bar"><button id="cost" aria-pressed="true">$10 price difference</button><button id="quantity" aria-pressed="false">Two extra units</button><button id="mixed" aria-pressed="false">Same total, new margin</button></div>
+<p class="case" id="prompt"></p>
+<div class="grid">
+<fieldset><legend>Purchase order</legend>
+<label>Units ordered<input id="oq" type="number" min="1" max="99999" step="1" required value="10"></label>
+<label>Agreed unit cost ($)<input id="op" type="number" min="0" max="999999.99" step="0.01" required value="10.20"></label></fieldset>
+<fieldset><legend>Supplier invoice</legend>
+<label>Units billed<input id="iq" type="number" min="1" max="99999" step="1" required value="10"></label>
+<label>Billed unit cost ($)<input id="ip" type="number" min="0" max="999999.99" step="0.01" required value="11.20"></label></fieldset>
+<fieldset><legend>Inventory pricing</legend>
+<label>Selling price per unit ($)<input id="retail" type="number" min="0" max="999999.99" step="0.01" required value="17.00"></label>
+<label>Target gross margin (%)<input id="goal" type="number" min="0" max="99" step="1" required value="40"></label></fieldset>
+</div>
+<p id="err" role="alert"></p>
+<div id="answer" aria-live="polite">
+<div class="result">
+<div class="grid"><div>Order total<b id="order"></b></div><div>Invoice total<b id="invoice"></b></div><div>Invoice minus order<b id="delta"></b></div></div>
+<p id="split"></p><p id="why"></p>
+</div>
+<div class="scroll" role="region" tabindex="0" aria-label="Gross margin comparison">
+<table><thead><tr><th scope="col">If all units sell</th><th scope="col">Ordered</th><th scope="col">Billed</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="target"></p>
+</div>
+<small>Compare the same product and pack size. Excludes freight, tax, discounts, fees and returns. Confirm actual units received separately. A difference is a reason to check, not proof of an error.</small>
+</div>
+<details><summary>How do margin and markup differ?</summary><p>Subtract unit cost from selling price. Divide that difference by selling price for gross margin, or by unit cost for markup. If the divisor is zero, the percentage is undefined. The minimum target price rounds up to a cent.</p><p>For the invoice comparison, value quantity changes at the agreed price, then apply the price difference to all billed units. These two amounts sum to the total difference.</p></details>
+<h2>Which tool fits the job?</h2>
+<div class="grid">
+<div class="card"><b>One product · Free</b><p>Use this worksheet for one line at a time. No files or sign-in required.</p></div>
+<div class="card"><b>Two exports · Free</b><p>Compare prices and stock by SKU for up to 1,000 rows per snapshot.</p><a rel="noreferrer" href="https://mountaindigitaltools.github.io/catalog-review/">Open Catalog Review</a></div>
+<div class="card"><b>Supplier kit · $9 once</b><p>Check orders and invoices by SKU, up to 2,000 rows per supplier table. Includes practice CSVs and printable text labels. One user, including client work.</p><a rel="noreferrer" href="https://payhip.com/b/3xaXB">Payhip</a> &nbsp; · &nbsp; <a rel="noreferrer" href="https://mountaindigitaltools.itch.io/mountain-catalog-supplier">itch.io</a></div>
+</div>
+</main><footer><small>Mountain Digital Tools · Calculations work offline once loaded. External links require internet access.</small></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const scenarios={
+ cost:[[10,'10.20',10,'11.20','17.00',40],'The order is $102 and the bill is $112. Did the price or the quantity change?'],
+ quantity:[[8,'12.00',10,'12.00','20.00',40],'Eight units were ordered. The invoice lists ten. Check the delivery record before accepting the bill.'],
+ mixed:[[10,'12.00',8,'15.00','20.00',40],'Both totals equal $120. How much gross margin is lost when the cost per unit rises?']
+};
+const keys=['oq','op','iq','ip','retail','goal'];
+const usd=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const pct=(n,d)=>d===0?'Undefined':(100*n/d).toFixed(2)+'%';
+function calculate(input){
+ const numbers=input.map((value,i)=>{
+  const money=[1,3,4].includes(i);
+  if(!(money?/^\d{1,6}(\.\d{1,2})?$/:/^\d{1,5}$/).test(value))throw Error('Use whole units and target percentages, and up to two decimal places for prices.');
+  const n=Number(value);
+  if(!money&&(i===5?n>99:n<1))throw Error('Enter 1 to 99,999 units and a target from 0 to 99%.');
+  return money?Math.round(n*100):n;
+ });
+ const [q,a,r,b,p,g]=numbers;
+ return {order:q*a,invoice:r*b,delta:r*b-q*a,units:(r-q)*a,price:(b-a)*r,
+ target:Math.max(1,Math.ceil(100*b/(100-g))),p,g,
+ rows:[['Gross per unit',usd(p-a),usd(p-b)],['Gross margin',pct(p-a,p),pct(p-b,p)],
+ ['Markup',pct(p-a,a),pct(p-b,b)],['Gross on all units',usd(q*(p-a)),usd(r*(p-b))]]};
+}
+function update(){
+ el('answer').hidden=true;
+ el('err').textContent='';
+ try{
+  const v=calculate(keys.map(k=>el(k).value));
+  for(const key of ['order','invoice','delta'])el(key).textContent=usd(v[key]);
+  el('split').textContent='Quantity effect '+usd(v.units)+' · Price effect '+usd(v.price);
+  el('why').textContent=v.units&&v.price?'Check both the agreed rate and receiving record.':v.units?'Confirm the billed quantity against delivery.':v.price?'Confirm the new unit price against the purchase order.':'The line matches.';
+  el('target').textContent='To reach '+v.g+'% gross margin at the billed cost, charge at least '+usd(v.target)+' per unit. '+(v.target>v.p?'That is '+usd(v.target-v.p)+' above the current price.':'The current price meets that target.');
+  el('rows').replaceChildren();
+  for(const row of v.rows){
+   const tr=el('rows').insertRow(),th=document.createElement('th');
+   th.scope='row';th.textContent=row[0];tr.appendChild(th);
+   for(const v of row.slice(1))tr.insertCell().textContent=v;
+  }
+  el('answer').hidden=false;
+ }catch(e){el('err').textContent=e.message}
+}
+function select(key){
+ for(const k of Object.keys(scenarios))el(k).setAttribute('aria-pressed',String(k===key));
+ if(key){
+  keys.forEach((k,i)=>el(k).value=scenarios[key][0][i]);
+  el('prompt').textContent=scenarios[key][1];
+ }else el('prompt').textContent='Custom example. Choosing a practice case replaces these values.';
+ update();
+}
+for(const k of Object.keys(scenarios))el(k).onclick=()=>select(k);
+for(const k of keys)el(k).oninput=()=>select(null);
+select('cost');
+</script></html>
