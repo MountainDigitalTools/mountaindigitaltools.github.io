@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://mountaindigitaltools.github.io/catalog-review/"><title>Compare Shopify, WooCommerce and supplier CSV price changes | Mountain</title>
+<meta name="description" content="Compare prices, stock and variant changes offline. Download a free CSV report using Shopify, WooCommerce or supplier examples.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;background:#faf8f0;color:#103632;padding:25px clamp(16px,4vw,44px);font:16px/1.5 system-ui}header,.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:13px;letter-spacing:2px;font-weight:800;padding-bottom:16px;border-bottom:2px solid}
+h1{font-size:clamp(38px,6vw,64px);max-width:820px;line-height:1.04;letter-spacing:-.05em;margin:42px 0 14px}
+p{max-width:740px}h2{font-size:23px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.tools{padding:18px;background:#e6ece1;border-radius:18px;margin-top:28px}button,select{cursor:pointer;font:inherit;border:1px solid #114139;background:transparent;color:inherit;padding:10px 16px;border-radius:24px}
+#run{background:#114139;color:#fff}button:hover,select:hover{box-shadow:0 0 0 2px #57937d}
+textarea{width:100%;display:block;font:14px/1.65 monospace;border-radius:10px;border:1px solid #719084;padding:12px;resize:vertical}
+label{display:block;font-weight:650}a[download]{cursor:pointer;text-decoration:underline}#changes{display:inline-block;padding:10px 15px;background:#134339;color:white;border-radius:24px}a{color:#174b43}small{font-weight:600}section{background:#113b36;padding:24px;border-radius:18px;color:white;margin:22px 0}strong{display:block;font-size:26px;color:#adf0c5}
+section p{margin:10px 0}input{width:100%;accent-color:#abebcd}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:11px 6px;border-bottom:1px solid #bdc8c0;overflow-wrap:anywhere}td:last-child,th:last-child{text-align:right}
+.scroll{overflow:auto}td:first-child{font-weight:700}td:nth-child(4){min-width:110px}#error{color:#8e2716;font-weight:bold}details{margin-top:24px}summary{cursor:pointer;font-weight:bold}footer{margin-top:30px;border-top:1px solid;padding:16px 0;font-size:14px}
+*:focus-visible{outline:3px solid #cb7210;outline-offset:3px}.grid>*{min-width:0}select{max-width:100%} .bar>*{min-width:0;overflow-wrap:anywhere}details p{line-height:1.65}
+@media(max-width:550px){h1{font-size:34px;margin-top:24px}.tools,section{padding:12px}button,select{width:100%}strong{font-size:22px}header{letter-spacing:1px}.scroll{max-height:65vh}}
+</style>
+<header><span>▲ MOUNTAIN</span><span>CATALOG REVIEW &nbsp; / &nbsp; FREE PREVIEW</span></header>
+<h1>Check prices before you import.</h1>
+<p>Compare two exports by SKU. Check price cuts, variant changes and supplier cost increases. Try an example first, then paste your own data and download a change report.</p>
+<main>
+<details><summary>Guided practice · spot a markdown in three steps</summary>
+<p>Use the included example. Starting practice replaces both snapshots.</p>
+<button id="tour">Start practice</button><p id="guide" role="status"></p></details>
+<div class="tools">
+<div class="bar"><label>CSV format &nbsp; <select id="mode"><option value="shopify">Shopify</option><option value="woo">WooCommerce</option><option value="supplier">Supplier price list</option></select></label><button id="reset">Load example</button></div>
+<p id="hint"></p>
+<div class="grid">
+<div><label>01 &nbsp; Current snapshot<textarea id="old" rows="6" spellcheck="false" autocomplete="off"></textarea></label><a id="beforeFile">Download current example</a></div>
+<div><label>02 &nbsp; Proposed snapshot<textarea id="next" rows="6" spellcheck="false" autocomplete="off"></textarea></label><a id="afterFile">Download proposed example</a></div>
+</div>
+<p>Use two complete USD snapshots from one catalog. Match unique, case-sensitive SKUs. Examples are simplified practice data. Never upload them to your shop.</p>
+<div class="bar"><button id="run">Compare snapshots ↓</button><small>Runs locally · No store connection</small></div>
+</div>
+<p role="alert" id="error"></p>
+<div id="results" hidden>
+<section>
+<div class="grid"><div><small>CURRENT LIST VALUE</small><strong id="before"></strong></div><div><small>PROPOSED LIST VALUE</small><strong id="after"></strong></div><div><small><span id="metric"></span></small><strong id="cut"></strong></div></div>
+<p id="explain"></p>
+<label for="share">Apply this share of common units &nbsp; <output id="percent"></output></label>
+<input type="range" id="share" min="0" max="100" value="50">
+<div aria-live="polite">Illustrative price difference<strong id="estimate"></strong></div>
+<small>Before taxes and fees. No actual sales or savings measured.</small>
+</section>
+<div class="bar"><h2 id="caption" aria-live="polite"></h2><a id="changes">Download changes CSV</a></div><small>Report only. Import the SKU column as text in your spreadsheet. Never upload the report to a store.</small>
+<div class="scroll" tabindex="0" role="region" aria-label="Scrollable change report"><table><thead><tr><th scope="col">SKU</th><th scope="col">Current</th><th scope="col">Proposed</th><th scope="col">Review</th><th scope="col">Impact</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<details><summary>How do I compare Shopify or WooCommerce CSVs?</summary><p>Select the format, load both examples and compare the same SKU across files. Correct one price, compare again and download the updated report. Changing format preserves text until Load example replaces both boxes.</p></details>
+<details><summary>Which files work?</summary>
+<p>Use a header and 1–1,000 single-line records, up to 250,000 characters. Include a unique SKU, a nonnegative USD price up to 999999.99 and whole stock from 0 to 9999. Extra columns are ignored. Remove image-only rows and rows with inherited or unmanaged stock. Quoted commas are supported.</p>
+<p>Use single-location exports. WooCommerce uses the lower of regular and sale prices when a sale is specified. Remove scheduled sales first. Shopify option identity requires the handle and option values. Supply a consistent identity format on both sides. Supplier comparisons use unit cost times matched quantities. Missing rows can indicate a partial export. Make a backup and verify changes separately.</p>
+</details>
+<footer>Mountain Digital Tools · Independent research preview. No affiliation with Shopify or WooCommerce. Data stays in this tab unless you download a report.</footer></main>
+<script>
+'use strict';
+const samples={"shopify":["URL handle,Option1 name,Option1 value,SKU,Price,Inventory quantity\ntea,Size,Small,001,12,8\ntea,Size,Large,B,50,4\nmug,Color,Red,C,9,6\nsoap,Scent,Mint,D,15,5","URL handle,Option1 name,Option1 value,SKU,Price,Inventory quantity\ntea,Size,Small,001,0,8\ntea,Size,Large,B,20,4\nmug,Color,Blue,C,9,0\njam,Size,Small,E,7,3"],"woo":["Type,Parent,Attribute 1 name,Attribute 1 value(s),SKU,Regular price,Sale price,Stock\nvariation,tea,Size,Small,001,12,,8\nvariation,tea,Size,Large,B,50,,4\nsimple,,,,C,9,,6","Type,Parent,Attribute 1 name,Attribute 1 value(s),SKU,Regular price,Sale price,Stock\nvariation,tea,Size,Small,001,0,,8\nvariation,tea,Size,Large,B,50,20,4\nsimple,,,,C,9,,0"],"supplier":["SKU,Unit cost,Quantity\n001,12,8\nB,50,4","SKU,Unit cost,Quantity\n001,15,10\nB,55,4"]};
+const formats={
+ shopify:{sets:[['SKU','Price','Inventory quantity'],['Variant SKU','Variant Price','Variant Inventory Qty']],hint:'Use SKU, Price and Inventory quantity. Include URL handle and Option1 value for variant checks. Legacy Variant headers accepted.'},
+ woo:{sets:[['SKU','Regular price','Stock']],hint:'Use SKU, Regular price and numeric Stock. Optional Sale price, Parent and Attribute 1 value(s). Exclude variable parents and scheduled sales.'},
+ supplier:{sets:[['SKU','Unit cost','Quantity'],['Supplier SKU','Unit price','Qty']],hint:'Use SKU, Unit cost and Quantity, or Supplier SKU, Unit price and Qty. Compare like units and currencies.'}
+};
+function example(mode,i){return samples[mode][i]+'\n'}
+function fields(line){
+ const cells=[];let text='',quoted=false,closed=false;
+ for(let i=0;i<=line.length;i++){
+  const ch=line[i];
+  if(quoted){
+   if(ch==='"'){if(line[i+1]==='"'){text+='"';i++}else{quoted=false;closed=true}}
+   else text+=ch;
+  }else if(ch===','||ch===undefined){cells.push(text);text='';closed=false}
+  else if(closed)throw Error('Unexpected text after closing quote.');
+  else if(ch==='"'&&!text)quoted=true;
+  else if(ch==='"')throw Error('Unexpected quote.');
+  else text+=ch;
+ }
+ if(quoted)throw Error('Unclosed quote or multiline record.');
+ return cells;
+}
+function parse(input,mode){
+ if(input.length>250000)throw Error('Limit each snapshot to 250,000 characters.');
+ const lines=input.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n');
+ if(lines.length<2||lines.length>1001)throw Error('Provide 1 to 1,000 records.');
+ const header=fields(lines.shift()).map(x=>x.trim().toLowerCase());
+ if(new Set(header).size!==header.length||header.includes(''))throw Error('Use unique, nonempty column names.');
+ const matches=formats[mode].sets.map(names=>names.map(x=>header.indexOf(x.toLowerCase()))).filter(cols=>!cols.includes(-1));
+ if(matches.length!==1)throw Error('Use one matching header set, for example '+formats[mode].sets[0].join(', ')+'.');
+ const map=new Map(),variants=new Map();
+ lines.forEach((line,i)=>{
+  const row=i+2,cells=fields(line),get=k=>cells[header.indexOf(k)]||'';
+  const fail=message=>{throw Error(message+' on line '+row+'.')};
+  if(cells.length!==header.length)fail('Incorrect column count');
+  const [sku,price,stock]=matches[0].map(c=>cells[c]);
+  if(!sku||sku.length>64||sku.trim()!==sku||/[\x00-\x1f\u202a-\u202e\u2066-\u2069]/.test(sku)||/^[=+\-@＝＋－＠]/.test(sku))fail('Invalid SKU');
+  if(map.has(sku))fail('Duplicate SKU '+sku);
+  const money=x=>{if(!/^\d{1,6}(\.\d{1,2})?$/.test(x))fail('Check USD price');return Math.round(Number(x)*100)};
+  const list=money(price);
+  if(!/^\d{1,4}$/.test(stock))fail('Check whole stock or quantity');
+  const woo=mode==='woo',sale=woo?get('sale price'):'';
+  if(woo&&(get('date sale price starts')||get('date sale price ends')))fail('Remove scheduled sales');
+  if(woo&&get('type')&&!['simple','variation'].includes(get('type')))fail('Only simple and variation rows supported');
+  const p=sale?money(sale):list;
+  if(p>list)fail('Sale price above regular price');
+  const parent=woo?get('parent'):mode==='shopify'?get('url handle')||get('handle'):'';
+  const attrs=mode==='supplier'?[]:[1,2,3].map(n=>woo?[get('attribute '+n+' name'),get('attribute '+n+' value(s)')]:[get('option'+n+' name'),get('option'+n+' value')]).filter(x=>x[1]);
+  if(woo&&get('type')==='variation'&&(!parent||!attrs.length))fail('Provide parent and variant attributes');
+  const identity=JSON.stringify([parent,attrs]);
+  if(parent&&attrs.length){
+   const k=JSON.stringify([parent,attrs.map(x=>x[1])]).toLowerCase();
+   if(variants.has(k))fail('Repeated variant with '+variants.get(k));
+   variants.set(k,sku);
+  }
+  map.set(sku,[p,Number(stock),identity,list,sale]);
+ });
+ return map;
+}
+function compare(a,b,mode){
+ const total=m=>[...m.values()].reduce((sum,[p,q])=>sum+p*q,0);
+ const rows=[];let cut=0;
+ for(const sku of new Set([...a.keys(),...b.keys()])){
+  const old=a.get(sku),next=b.get(sku),flags=[];let cost=0;
+  if(!old||!next){flags.push(old?'Missing':'Added');if(next&&next[0]===0)flags.push('Zero price')}
+  else{
+   const [p,q]=old,[x,y]=next;
+   if(p!==x)flags.push(!x?'Zero price':2*x<=p?'Cut ≥50%':x>p?'Price up':'Price down');
+   if(q!==y)flags.push(!y?'Stockout':y>q?'Quantity up':'Quantity down');
+   if(old[2]!==next[2])flags.push('Variant or parent changed');
+   if(mode==='woo'&&old[4]!==next[4])flags.push('Sale changed');
+   if(mode==='woo'&&old[3]!==next[3])flags.push('Regular price changed');
+   cost=Math.max(0,mode==='supplier'?x-p:p-x)*Math.min(q,y);cut+=cost;
+  }
+  if(flags.length)rows.push({sku,old,next,flags:flags.join(' · '),cost});
+ }
+ return {before:total(a),after:total(b),cut,rows:rows.sort((a,b)=>b.cost-a.cost)};
+}
+function reportCSV(d,mode){
+ const quote=x=>'"'+String(x).replace(/"/g,'""')+'"';
+ const parts=v=>v?[(v[0]/100).toFixed(2),v[1],(v[3]/100).toFixed(2)]:['','',''];
+ return [['Format','SKU','Old USD','Old units','Old list USD','New USD','New units','New list USD','Review','Impact USD'],...d.rows.map(r=>[mode,r.sku,...parts(r.old),...parts(r.next),r.flags,(r.cost/100).toFixed(2)])].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+}
+const by=id=>document.getElementById(id),usd=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'}),format=v=>v?usd(v[0])+' × '+v[1]:'—';
+let amount=0;
+function slide(){
+ const n=Number(by('share').value);
+ by('percent').textContent=n+'%';by('estimate').textContent=usd(Math.round(amount/100*n));
+}
+function show(){
+ by('results').hidden=true;by('error').textContent='';
+ try{
+  const mode=by('mode').value,read=id=>{try{return parse(by(id).value,mode)}catch(e){throw Error((id==='old'?'Current':'Proposed')+' snapshot • '+e.message)}},d=compare(read('old'),read('next'),mode);
+  const supplier=mode==='supplier',a=by('changes');
+  by('metric').textContent=supplier?'SUPPLIER INCREASES':'MARKDOWN ON SHARED UNITS';
+  by('explain').textContent=(supplier?'Added unit cost for price increases':'Lost list value for price reductions')+' on the smaller quantity held in both snapshots. Other changes are shown separately.';
+  if(a.href)URL.revokeObjectURL(a.href);
+  a.href=URL.createObjectURL(new Blob([reportCSV(d,mode)],{type:'text/csv;charset=utf-8'}));
+  a.download='Mountain-'+mode+'-review.csv';
+  for(const k of ['before','after','cut'])by(k).textContent=usd(d[k]);
+  amount=d.cut;slide();by('caption').textContent=d.rows.length+' changed items';by('rows').replaceChildren();
+  for(const r of d.rows){
+   const tr=by('rows').insertRow();
+   for(const t of [r.sku,format(r.old),format(r.next),r.flags,usd(r.cost)])tr.insertCell().textContent=t;
+  }
+  by('results').hidden=false;
+ }catch(e){by('error').textContent=e.message}
+}
+function modeChange(){
+ const mode=by('mode').value;
+ by('hint').textContent=formats[mode].hint;
+ ['beforeFile','afterFile'].forEach((id,i)=>{
+  const a=by(id);if(a.href)URL.revokeObjectURL(a.href);
+  a.href=URL.createObjectURL(new Blob([example(mode,i)],{type:'text/csv'}));
+  a.download='Mountain-'+mode+'-'+(i?'proposed':'current')+'.csv';
+ });
+ by('results').hidden=true;by('error').textContent='Compare again to refresh results.';
+}
+function reset(){
+ const mode=by('mode').value;
+ by('old').value=example(mode,0);by('next').value=example(mode,1);by('share').value=50;show();
+}
+by('mode').onchange=modeChange;
+for(const id of ['old','next'])by(id).oninput=()=>{by('results').hidden=true;by('error').textContent='Compare again to refresh results.'};
+by('share').oninput=slide;by('reset').onclick=reset;by('run').onclick=show;
+let stage=0;
+by('tour').onclick=()=>{
+ const btn=by('tour'),msg=by('guide');
+ if(stage===0){by('mode').value='shopify';modeChange();reset();msg.textContent='1 of 3 · Compare current and proposed prices. Which shared items got cheaper?';btn.textContent='Reveal impact';stage=1}
+ else if(stage===1){by('mode').value='shopify';modeChange();reset();by('share').value=100;slide();msg.textContent='2 of 3 · At full shared quantity the markdown is '+by('estimate').textContent+'. Try the slider below.';btn.textContent='Test unchanged prices';stage=2}
+ else{by('mode').value='shopify';modeChange();reset();by('next').value=by('old').value;show();msg.textContent='3 of 3 · Identical files give zero changes. Load another example to continue.';btn.textContent='Repeat practice';stage=0}
+};
+modeChange();reset();
+</script></html>
+
