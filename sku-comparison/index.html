@@ -1,0 +1,42 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<link rel=canonical href="https://mountaindigitaltools.github.io/sku-comparison/"><meta name=description content="Compare supplier CSV costs by SKU with free cafe, stationery and garden shop examples. No upload."><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mountain · Supplier price preview</title>
+<style>
+body{margin:0;background:#f4f3ec;color:#183932;font:17px/1.55 system-ui}main{max-width:940px;margin:auto;padding:4vw}header{display:flex;justify-content:space-between;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}h1{font:clamp(36px,6vw,62px)/1.08 Georgia;margin:.65em 0 .35em}section{background:white;border-radius:16px;padding:22px;margin:22px 0;overflow:auto}button,a{display:inline-block;border:0;background:#114e42;color:white;padding:11px 17px;border-radius:7px;font:inherit;cursor:pointer}textarea{font:16px/1.6 monospace;width:100%;box-sizing:border-box;color:#17382e;background:#f4faf7;padding:12px}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ddd;white-space:nowrap}output{font-weight:bold;color:#904316}#reset{background:#e7efe9;color:#143}small{display:block;margin:10px 0}a{text-decoration:none}h2{margin-top:0}</style>
+<main><header><b>▲ Mountain Digital Tools</b>Supplier lab / 01</header>
+<h1>What changed in this delivery?</h1><p>Compare a supplier quote against a sample catalog. Try changing the first price or repeating a SKU. Switching examples resets the rows.</p>
+<label>Sample business <select id="sector" style="font:inherit;padding:8px"><option>Café</option><option>Stationery</option><option>Garden shop</option></select></label>
+<section><label for=feed><b>Supplier CSV · sample exercise</b></label><small>Use two columns, exact SKU and USD cost. Plain rows only, up to 100. This exercise stays in your browser.</small>
+<textarea id=feed rows=6 maxlength=6000 spellcheck=false></textarea><button id=compare>Compare costs</button> <button id=reset>Reset example</button></section>
+<section><h2>Catalog review</h2><output id=summary aria-live=polite></output><table><thead><tr><th>SKU</th><th>Old cost</th><th>New cost</th><th>Change</th><th>Review</th></tr></thead><tbody id=rows></tbody></table><small>Missing rows need review. No changes are applied to your store.</small></section>
+<h2>Working with a real supplier file?</h2><p>Explore the optional Catalog &amp; Supplier bundle. One-time purchase, single-user commercial license.</p>
+<a rel=noreferrer href="https://payhip.com/b/3xaXB">View the $9 bundle ↗</a><p><a href="/supplier-planning/">Plan supplier costs</a> <a href="/purchase-margin/">Check margin</a></p></main>
+<script>
+const sample='SKU,cost\nBEAN-1,11.00\nOAT-6,13.50\nCUP-50,4.50\nTEA-4,6.20';
+const keys=[['BEAN-1','OAT-6','CUP-50','LID-50','TEA-4'],['PEN-6','PAD-3','CLIP-50','INK-1','TAPE-2'],['SOIL-1','POT-6','SEED-5','RAKE-1','HERB-4']];
+function sector(){return keys[el('sector').selectedIndex]}
+function diff(text){
+ const old=new Map([1000,1400,450,350].map((v,i)=>[sector()[i],v]));
+ const lines=text.trim().split(/\r?\n/), next=new Map();
+ if(lines.shift()!=='SKU,cost'||!lines.length||lines.length>100)throw Error('Use SKU,cost followed by 1–100 rows.');
+ for(const [i,line] of lines.entries()){
+ const m=/^([A-Za-z0-9_-]{1,40}),(\d{1,7}(?:\.\d{1,2})?)$/.exec(line);
+ if(!m||next.has(m[1]))throw Error('Check row '+(i+2)+' for a duplicate SKU or invalid cost.');
+ next.set(m[1],Math.round(Number(m[2])*100))}
+ const usd=n=>n===undefined?'—':'$'+(n/100).toFixed(2);
+ return Array.from(new Set([...old.keys(),...next.keys()]),k=>{
+ const a=old.get(k),b=next.get(k),d=b-a;
+ return [k,usd(a),usd(b),Number.isNaN(d)?'—':(d<0?'−':d>0?'+':'')+usd(Math.abs(d)),a===undefined?'New':b===undefined?'Missing':d>0?'Increase':d<0?'Decrease':'Same']})
+}
+const el=id=>document.getElementById(id);
+function render(){
+ el('rows').replaceChildren();
+ try{const rows=diff(el('feed').value);
+ for(const row of rows){const tr=el('rows').insertRow();for(const v of row)tr.insertCell().textContent=v}
+ el('summary').textContent=rows.filter(r=>r[4]!=='Same').length+' of '+rows.length+' SKUs need review.'}
+ catch(e){el('summary').textContent=e.message}}
+el('feed').oninput=()=>{el('rows').replaceChildren();el('summary').textContent='Run comparison to update.'};
+el('compare').onclick=render;
+el('sector').onchange=el('reset').onclick=()=>{el('feed').value=keys[0].reduce((s,k,i)=>s.replace(k,sector()[i]),sample);render()};
+el('reset').onclick();
+</script></html>
