@@ -10,3 +10,6 @@ https://mountaindigitaltools.github.io/catalog-review/
 https://mountaindigitaltools.github.io/shopify-markdown.html
 https://mountaindigitaltools.github.io/supplier-cost.html
 https://mountaindigitaltools.github.io/purchase-margin/
+https://mountaindigitaltools.github.io/supplier-planning/
+https://mountaindigitaltools.github.io/reorder-point/
+https://mountaindigitaltools.github.io/supplier-negotiation/

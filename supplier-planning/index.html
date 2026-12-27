@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Supplier quote comparison, reorder calculator and free purchase order CSV | Mountain</title>
+<meta name="description" content="Compare two supplier quotes including freight, calculate your reorder point and download a free purchase order CSV. No account, uploads or store access.">
+<link rel="canonical" href="https://mountaindigitaltools.github.io/supplier-planning/">
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 system-ui,sans-serif;color:#143934;background:#fbf9f2;max-width:1080px;padding:26px clamp(16px,4vw,46px);margin:auto}a{color:#145947;text-underline-offset:3px}header,.bar,nav{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:12px}header{font-size:13px;letter-spacing:.13em;font-weight:800;border-bottom:2px solid;padding-bottom:17px}header a{text-decoration:none}h1{font-size:clamp(42px,6.5vw,72px);line-height:1.02;letter-spacing:-.05em;margin:48px 0 16px;max-width:840px}p{max-width:710px}nav{justify-content:start;gap:20px;font-size:15px}h2{font-size:clamp(23px,4vw,33px);letter-spacing:-.035em;line-height:1.12;margin:8px 0}section{margin:34px 0;padding:26px;background:#e6ede2;border-radius:22px;scroll-margin-top:16px}small{font-size:13px;font-weight:750;letter-spacing:.06em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:15px;margin:20px 0}.grid>*{min-width:0}input{display:block;width:100%;font:inherit;font-variant-numeric:tabular-nums;margin-top:6px;border-radius:8px;border:1px solid #68857b;background:white;color:inherit;padding:10px}label{font-size:15px;font-weight:650}button,.download{display:inline-block;padding:10px 16px;border-radius:28px;border:1px solid #123d36;background:transparent;color:inherit;font:inherit;cursor:pointer}.download{color:white;background:#123d36;text-decoration:none}article{color:#fcfaf4;background:#103c36;border-radius:14px;padding:20px;overflow-wrap:anywhere}article b{display:block;font-size:clamp(24px,4vw,38px);line-height:1.22;color:#b8f4bf}article p{margin:12px 0 2px}article .grid{margin:0}article[hidden]{display:none}aside{margin-top:44px;padding-top:20px;border-top:2px solid}footer{margin:34px 0;font-size:14px}*:focus-visible{outline:3px solid #bf5804;outline-offset:3px}[role=alert]{color:#8b2419;font-weight:bold}#stock{background:#f0e8d5}#template{background:white;border:1px solid #b0beb8}summary{font-weight:700;cursor:pointer}details{margin:15px 0}button:hover,.download:hover{box-shadow:0 0 0 2px #599481}@media(max-width:580px){section{padding:16px}article{padding:14px}.grid{gap:12px}input{font-size:16px}}
+</style>
+<header><a href="/">▲ MOUNTAIN</a><span>SUPPLIER PLANNING &nbsp; / &nbsp; FREE</span></header>
+<main><h1>Check the deal before you reorder.</h1>
+<p>Compare delivered quotes for the same quantity. Then check stock and plan a purchase order. Use the practice numbers or change them to match your shop. Calculations stay in this tab.</p>
+<nav><a href="#quote">Compare quotes</a><a href="#stock">Plan a reorder</a><a href="#template">Download CSV</a></nav>
+<section id="quote"><small>01 &nbsp; / &nbsp; SUPPLIER NEGOTIATION</small>
+<div class="bar"><h2>Which quote costs less?</h2><button id="qreset">Reset quotes</button></div>
+<p>Use the same USD currency and product unit on both sides. Enter total freight for each shipment. Unit prices exclude freight.</p>
+<div class="grid">
+<label>Units per shipment<input id="units" type="number" value="100" min="1" max="99999" required></label>
+<label>Current unit cost ($)<input id="old" type="number" value="10.20" min="0" step=".01" max="999999.99" required></label>
+<label>Current freight ($)<input id="ship" type="number" value="30" min="0" step=".01" max="999999.99" required></label>
+<label>Target savings (%)<input id="goal" type="number" value="5" min="0" max="100" required></label>
+<label>Quoted unit cost ($)<input id="price" type="number" value="9.80" min="0" step=".01" max="999999.99" required></label>
+<label>Quoted freight ($)<input id="next" type="number" value="80" min="0" step=".01" max="999999.99" required></label></div>
+<p role="alert" id="qerr"></p><article id="qout" aria-live="polite" hidden><div class="grid"><div>Current total<b id="was"></b></div><div>Quoted total<b id="offer"></b></div><div>Quote minus current<b id="change"></b></div></div><p id="limit"></p></article>
+<details><summary>How is the target calculated?</summary><p>Reduce the current total by your savings target, subtract the quoted freight, then divide by units. Round down to a cent to stay within budget. Excludes taxes, duties, returns, financing and minimum-order rules.</p></details>
+<a href="/supplier-negotiation/">Work through the freight example</a></section>
+<section id="stock"><small>02 &nbsp; / &nbsp; INVENTORY</small>
+<div class="bar"><h2>When should I reorder?</h2><button id="sreset">Reset stock</button></div>
+<p>Use a single item and calendar days. Count only inbound units due in time. Enter whole numbers except for daily demand.</p>
+<div class="grid">
+<label>Units sold per day<input id="rate" type="number" value="4.5" min="0" step=".01" max="99999" required></label>
+<label>Lead time (days)<input id="lead" type="number" value="10" min="0" max="365" required></label>
+<label>Safety stock (units)<input id="safety" type="number" value="12" min="0" max="99999" required></label>
+<label>On hand (units)<input id="hand" type="number" value="48" min="0" max="99999" required></label>
+<label>Inbound (units)<input id="incoming" type="number" value="6" min="0" max="99999" required></label>
+<label>Committed (units)<input id="held" type="number" value="4" min="0" max="99999" required></label>
+<label>Extra coverage (days)<input id="cycle" type="number" value="14" min="1" max="365" required></label>
+<label>Units per case<input id="pack" type="number" value="12" min="1" max="99999" required></label></div>
+<p id="serr" role="alert"></p><article id="sout" aria-live="polite" hidden><div class="grid"><div>Inventory position<b id="position"></b></div><div>Reorder point<b id="trigger"></b></div><div>Suggested order<b id="order"></b></div></div><p id="reason"></p></article>
+<details><summary>How does the reorder rule work?</summary><p>Add inbound to on hand and subtract commitments. At or below the reorder point, cover demand through lead time plus extra coverage days, keep safety stock, subtract the inventory position and round up to whole cases. Above the point the suggestion is zero. Constant demand is an estimate. Verify supplier availability and arrival dates.</p></details>
+<a href="/reorder-point/">See a worked reorder example</a></section>
+<section id="template"><small>03 &nbsp; / &nbsp; PURCHASE ORDER</small><h2>Start with a blank order.</h2>
+<p>Download a header-only CSV or a filled practice order. These files never include your calculator inputs. Import the order number and SKU columns as text to preserve leading zeros.</p>
+<nav><a class="download" id="blank" download="Mountain-PO.csv">Download blank CSV</a><a id="sample" download="Mountain-PO-example.csv">Download practice CSV</a></nav>
+<p>Use one row per item. Record total freight once per order on the first row. In the sample, 10 units at $10.20 plus 8 at $12 and $15 freight total $213. Check the exported file before sharing it. No orders are sent here.</p>
+<noscript>Enable JavaScript for calculations and downloads.</noscript></section>
+<aside><h2>After your invoice arrives</h2><p><a href="/purchase-margin/">Check one line and its gross margin for free</a>. For multiple SKUs, the optional $9 Mountain Catalog &amp; Supplier kit compares purchase orders and invoices using its own sample layouts. Copy matching fields from your sheet first.</p>
+<nav><a rel="noreferrer" href="https://payhip.com/b/3xaXB">Kit on Payhip</a><a rel="noreferrer" href="https://mountaindigitaltools.itch.io/mountain-catalog-supplier">Kit on itch.io</a></nav></aside>
+</main><footer>Mountain Digital Tools · No sign-in or store connection. Files download to your device.</footer>
+<script>
+const header='Order number,Order date,Vendor,SKU,Description,Units,Unit cost USD,Order freight USD,Expected date';
+const practice=['PO-101,2026-01-02,Example Supply,001,Small tea,10,10.20,15.00,2026-01-12','PO-101,2026-01-02,Example Supply,002,Large tea,8,12.00,,2026-01-12'];
+function numeric(v,min,max,fraction=false){
+ if(!(fraction?/^\d{1,6}(?:\.\d{1,2})?$/:/^\d{1,6}$/).test(v)||Number(v)<min||Number(v)>max)throw Error('Check the input limits and use '+(fraction?'up to two decimal places.':'whole numbers.'));
+ return fraction?Math.round(Number(v)*100):Number(v);
+}
+function quote([n,a,f,g,b,h]){
+ n=numeric(n,1,99999);g=numeric(g,0,100);
+ const cents=v=>numeric(v,0,999999.99,true),was=n*cents(a)+cents(f),offer=n*cents(b)+cents(h);
+ return {was,offer,change:offer-was,limit:Math.floor((was*(100-g)-100*cents(h))/(100*n))};
+}
+function stock([r,t,s,h,i,c,d,p]){
+ r=numeric(r,0,99999,true);t=numeric(t,0,365);d=numeric(d,1,365);p=numeric(p,1,99999);
+ const units=v=>numeric(v,0,99999),position=units(h)+units(i)-units(c),trigger=Math.ceil(r*t/100)+units(s),target=Math.ceil(r*(t+d)/100)+units(s);
+ const cases=position>trigger?0:Math.ceil((target-position)/p);
+ return {position,trigger,target,cases,order:cases*p};
+}
+const $=id=>document.getElementById(id),usd=v=>(v/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function bind(k,keys,fn,show){
+ const inputs=keys.split(' ').map($);
+ function update(){
+  $(k+'out').hidden=true;$(k+'err').textContent='';
+  try{const result=fn(inputs.map(x=>x.value));show(result);$(k+'out').hidden=false}
+  catch(e){$(k+'err').textContent=e.message}
+ }
+ for(const input of inputs)input.oninput=update;
+ $(k+'reset').onclick=()=>{for(const x of inputs)x.value=x.defaultValue;update()};update();
+}
+bind('q','units old ship goal price next',quote,r=>{
+ for(const k of ['was','offer','change'])$(k).textContent=usd(r[k]);
+ $('limit').textContent=r.limit<0?'Quoted freight alone exceeds the target. Negotiate freight first.':'At the quoted freight, pay up to '+usd(r.limit)+' per unit to meet the savings target.';
+});
+bind('s','rate lead safety hand incoming held cycle pack',stock,r=>{
+ for(const k of ['position','trigger','order'])$(k).textContent=String(r[k]);
+ $('reason').textContent=r.cases?'Review '+r.cases+' whole cases to reach at least '+r.target+' units.':'No order needed at this inventory position.';
+});
+for(const [k,lines] of [['blank',[header]],['sample',[header,...practice]]])$(k).href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+</script></html>
