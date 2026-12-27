@@ -20,7 +20,7 @@ section p{margin:10px 0}input{width:100%;accent-color:#abebcd}table{border-colla
 <header><span>▲ MOUNTAIN</span><span>CATALOG REVIEW &nbsp; / &nbsp; FREE PREVIEW</span></header>
 <h1>Check prices before you import.</h1>
 <p>Compare two exports by SKU. Check price cuts, variant changes and supplier cost increases. Try an example first, then paste your own data and download a change report.</p>
-<main>
+<main><aside style="padding:16px;background:#e6ece1;border-radius:14px;margin-bottom:20px"><b>Try a two-file check</b><p><a href="?example=supplier">Supplier cost increases</a> &nbsp; · &nbsp; <a href="?example=inventory">Missing inventory</a></p><p id="caseStudy" role="status"></p><small>Switching examples resets the inputs.</small></aside>
 <details><summary>Guided practice · spot a markdown in three steps</summary>
 <p>Use the included example. Starting practice replaces both snapshots.</p>
 <button id="tour">Start practice</button><p id="guide" role="status"></p></details>
@@ -52,7 +52,7 @@ section p{margin:10px 0}input{width:100%;accent-color:#abebcd}table{border-colla
 <p>Use a header and 1–1,000 single-line records, up to 250,000 characters. Include a unique SKU, a nonnegative USD price up to 999999.99 and whole stock from 0 to 9999. Extra columns are ignored. Remove image-only rows and rows with inherited or unmanaged stock. Quoted commas are supported.</p>
 <p>Use single-location exports. WooCommerce uses the lower of regular and sale prices when a sale is specified. Remove scheduled sales first. Shopify option identity requires the handle and option values. Supply a consistent identity format on both sides. Supplier comparisons use unit cost times matched quantities. Missing rows can indicate a partial export. Make a backup and verify changes separately.</p>
 </details>
-<footer>Mountain Digital Tools · Independent research preview. No affiliation with Shopify or WooCommerce. Data stays in this tab unless you download a report.</footer></main>
+<aside style="margin-top:26px;padding:20px;background:#e6ece1;border-radius:16px"><small>OPTIONAL OFFLINE KIT · $9 ONCE</small><h2>Does the invoice match the order?</h2><p>Compare a $102 practice order with a $112 invoice. Mountain Catalog &amp; Supplier includes both browser tools, sample CSVs, margin estimates, GTIN checks and printable text labels.</p><p><a rel="noreferrer" href="https://payhip.com/b/3xaXB">Get the kit on Payhip</a> &nbsp; · &nbsp; <a rel="noreferrer" href="https://mountaindigitaltools.itch.io/mountain-catalog-supplier">View on itch.io</a></p><small>Single user, including client work. No software redistribution. The catalog comparison above stays free.</small></aside><footer>Mountain Digital Tools · Independent research preview. No affiliation with Shopify or WooCommerce. Data stays in this tab unless you download a report.</footer></main>
 <script>
 'use strict';
 const samples={"shopify":["URL handle,Option1 name,Option1 value,SKU,Price,Inventory quantity\ntea,Size,Small,001,12,8\ntea,Size,Large,B,50,4\nmug,Color,Red,C,9,6\nsoap,Scent,Mint,D,15,5","URL handle,Option1 name,Option1 value,SKU,Price,Inventory quantity\ntea,Size,Small,001,0,8\ntea,Size,Large,B,20,4\nmug,Color,Blue,C,9,0\njam,Size,Small,E,7,3"],"woo":["Type,Parent,Attribute 1 name,Attribute 1 value(s),SKU,Regular price,Sale price,Stock\nvariation,tea,Size,Small,001,12,,8\nvariation,tea,Size,Large,B,50,,4\nsimple,,,,C,9,,6","Type,Parent,Attribute 1 name,Attribute 1 value(s),SKU,Regular price,Sale price,Stock\nvariation,tea,Size,Small,001,0,,8\nvariation,tea,Size,Large,B,50,20,4\nsimple,,,,C,9,,0"],"supplier":["SKU,Unit cost,Quantity\n001,12,8\nB,50,4","SKU,Unit cost,Quantity\n001,15,10\nB,55,4"]};
@@ -188,6 +188,14 @@ by('tour').onclick=()=>{
  else if(stage===1){by('mode').value='shopify';modeChange();reset();by('share').value=100;slide();msg.textContent='2 of 3 · At full shared quantity the markdown is '+by('estimate').textContent+'. Try the slider below.';btn.textContent='Test unchanged prices';stage=2}
  else{by('mode').value='shopify';modeChange();reset();by('next').value=by('old').value;show();msg.textContent='3 of 3 · Identical files give zero changes. Load another example to continue.';btn.textContent='Repeat practice';stage=0}
 };
+const lesson=new URLSearchParams(location.search).get('example');
+if(lesson==='supplier'){
+ by('mode').value='supplier';
+ by('caseStudy').textContent='Find $44 in extra cost. SKU 001 rises $3 on eight shared units. SKU B rises $5 on four. The two new units are separate.';
+}else{
+ by('caseStudy').textContent='Find the stockout. SKU C drops from six units to zero. D disappeared and E is new. Confirm each change before importing.';
+}
+for(const id of ['old','next','mode','reset','tour'])by(id).addEventListener(id==='mode'?'change':id==='old'||id==='next'?'input':'click',()=>{by('caseStudy').textContent='Review your current snapshots below.'});
 modeChange();reset();
 </script></html>
 
