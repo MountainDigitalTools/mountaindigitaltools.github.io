@@ -1,19 +1,179 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><link rel="canonical" href="https://mountaindigitaltools.github.io/"><title>CSV column check | Mountain Digital Tools</title>
-<meta name="description" content="Compare CSV column names, spot duplicates and find changed column order in your browser. No file upload.">
-<link rel="stylesheet" href="style.css"><script src="columns.js" defer></script><meta name="google-site-verification" content="lTQckvGPxdTs6QeNC-Kfx7EQG4EZgxy1PHgku1BYUjI"><meta name="msvalidate.01" content="3E8A60576AF982E951053E0691E3374A"></head>
-<body><header><b aria-hidden="true">▲</b> Mountain Digital Tools <a href="#help">Help &amp; privacy</a></header>
-<main><small>DATA TOOLS &nbsp; / &nbsp; 01</small><h1>Check your CSV columns</h1>
-<p>Paste the header row from your template and the one from your export. Leave customer records out.</p>
-<section><div class="pair"><label>Template header<textarea autocomplete="off" spellcheck="false" id="target" maxlength="12000" placeholder="sku,product,price"></textarea></label>
-<label>Export header<textarea autocomplete="off" spellcheck="false" id="actual" maxlength="12000" placeholder="sku,product,cost"></textarea></label></div>
-<div class="actions"><button id="run">Compare columns</button><button id="sample">Try an example</button><button id="reset">Clear</button></div>
-<output aria-live="polite" id="result">Ready for two comma-separated rows.</output></section>
-<p><a style="color:inherit" href="duplicate-invoice-checker.html">Check duplicate invoices and match payments</a></p><p><a style="color:inherit" href="csv-challenges.html">Try three free CSV puzzles for orders, invoices and inventory</a></p><h2>Before you import</h2><p>Names are case-sensitive. Spaces count. Double quotes can protect commas inside a column name. A match only confirms the headers. Check the data types and values separately.</p>
-<details id="help" open><summary>Support, privacy and development</summary>
-<p>This free tool processes text in this tab. It sets no cookies and sends no input to a server. The hosting provider may receive normal page requests. Clear the fields when finished.</p>
-<p>If a result looks wrong, try the example, then reproduce the issue with fictional column names. Do not share confidential records. Direct support is pending setup.</p>
-<p>Mountain Digital Tools uses substantial AI assistance for code and documentation. The project owner is responsible for releases. Version 1.0 checks single-line CSV headers only.</p>
-</details><section><h2>Practice with sample exports</h2><p><a href="sku-comparison/">Compare supplier costs by SKU with three sample catalogs</a></p><p><a href="shopify-purchase-order/">Shopify purchase orders and freight practice</a></p><p><a href="woocommerce-sku-check/">Check WooCommerce prices by SKU</a></p><p><a href="supplier-planning/">Compare supplier quotes and download a free purchase order CSV</a></p><p><a href="reorder-point/">Calculate reorder points and case quantities</a></p><p><a href="supplier-negotiation/">Negotiate unit prices with freight included</a></p><p><a href="purchase-margin/">Compare a purchase order with an invoice and calculate gross margin</a></p><p><a href="catalog-review/">Compare prices and inventory in two CSV exports</a></p><p><a href="shopify-markdown.html">Check a Shopify markdown before import</a></p><p><a href="supplier-cost.html">Find a supplier cost increase</a></p><p><a href="csv-workshop.html">Fix CSV headers and download a repaired practice file</a></p><p><a href="shopify-title.html">Shopify CSV missing Title?</a></p><p><a href="klaviyo-headers.html">Klaviyo CSV duplicate headers?</a></p><p><a href="orders200.html">Why does one order appear on three rows?</a></p><p><a href="invoices200.html">Match supplier invoices to payments</a></p></section></main><footer>Mountain Digital Tools &nbsp; / &nbsp; Free browser utility</footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://mountaindigitaltools.github.io/">
+  <meta name="google-site-verification" content="lTQckvGPxdTs6QeNC-Kfx7EQG4EZgxy1PHgku1BYUjI"><meta name="msvalidate.01" content="3E8A60576AF982E951053E0691E3374A">
+  <title>Mountain Digital Tools | Free games, creator kits and CSV checker</title>
+  <meta name="description" content="Play a radio duel, prototype a game or solve the $288 invoice puzzle. Compare CSV columns in your browser with no file upload.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="mountain.css">
+  <script src="columns.js" defer></script>
+  <script src="trail.js" defer></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="wrap bar">
+  <a class="brand" href="#top"><img src="mark.svg" alt="" width="48" height="42">Mountain<span>Digital Tools</span></a>
+  <nav aria-label="Shortcuts">
+    <a href="#challenge">$288 challenge</a>
+    <a href="#directory">All tools</a>
+    <a class="quick" href="#checker">CSV checker <span aria-hidden="true">↘</span></a>
+  </nav>
+</header>
+<main id="main">
+  <div class="panorama">
+    <div class="wrap intro">
+      <h1>Pick your path.</h1>
+      <p>Play a game, make one of your own, or solve a real-world puzzle.</p>
+    </div>
+  </div>
+  <nav class="wrap paths" aria-label="Choose a path">
+    <a href="#play">
+      <svg aria-hidden="true" viewBox="0 0 64 60"><g stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M23 14h18q10-4 14 8l5 21q1 10-9 9l-12-9H25l-12 9q-10 1-9-9l5-21q4-12 14-8Z" fill="#978ef0"/>
+      <path d="M8 31q4 13 15 7h18q11 6 15-7" stroke="#ccc3ff" stroke-width="3" fill="none"/>
+      <path d="M15 27h13m-6-6v12"/><circle fill="#fff8da" stroke-width="2.5" cx="47" cy="23" r="3.2"/><circle fill="#ffd271" stroke-width="2.5" cx="39" cy="31" r="3.2"/></g></svg>
+      <span><strong>Play</strong>Games &amp; puzzles</span>
+    </a>
+    <a href="#build">
+      <svg aria-hidden="true" viewBox="0 0 64 60"><g stroke="currentColor" stroke-width="3.4" stroke-linejoin="round">
+      <rect x="21" y="8" width="22" height="17" rx="4" fill="#ffdc81"/><path d="M27 14h10v7H27Z" fill="white"/>
+      <rect x="7" y="20" width="50" height="31" rx="4" fill="#ef8250"/>
+      <path fill="#ffab64" d="M5 33V22q0-4 5-4h44q5 0 5 4v11Z"/><path d="M14 33h8v8h-8Zm28 0h8v8h-8Z" fill="#ffe7a3"/></g></svg>
+      <span><strong>Build</strong>Game dev kits</span>
+    </a>
+    <a href="#solve">
+      <svg aria-hidden="true" viewBox="0 0 64 60"><g stroke="currentColor" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="8" y="7" width="40" height="45" rx="4" fill="#9edcbd"/><path d="M17 17h18M17 25h7M17 33h4M17 41h5" fill="none"/>
+      <path d="m45 40 12 12" stroke-width="10"/><path d="m45 40 12 12" stroke="#ffbb6e" stroke-width="4"/>
+      <circle cx="38" cy="33" r="13" fill="#fffef3"/><path d="m32 33 4 4 8-9" stroke="#185447" fill="none"/></g></svg>
+      <span><strong>Solve</strong>CSV &amp; shop tools</span>
+    </a>
+  </nav>
+
+  <section id="challenge" class="wrap challenge" aria-labelledby="puzzle-title">
+    <div class="prompt">
+      <p class="label"><span aria-hidden="true">★</span> Café challenge &nbsp; / &nbsp; 30 sec</p>
+      <h2 id="puzzle-title">Would you pay<br> this $288 invoice?</h2>
+      <p>You ordered paper cups for your café. Both totals match. Check the slips before you decide.</p>
+      <div class="choices" id="choices" hidden>
+        <button id="hold" type="button">Flag a mismatch</button>
+        <button id="pay" type="button" class="secondary">Approve it</button>
+      </div>
+      <details id="fallback"><summary>Check your answer</summary><p>Flag it. Six cases are missing and each invoiced case costs $4 more. Confirm quantities and pricing with the supplier.</p>
+        <a href="https://payhip.com/b/3xaXB">Catalog &amp; Supplier · $9 on Payhip</a></details>
+    </div>
+    <div class="slips">
+      <div class="receipt">
+        <h3>Order</h3><p>Paper cups</p>
+        <dl><dt>Cases</dt><dd>24</dd><dt>Per case</dt><dd>$12</dd><dt>Total</dt><dd>$288</dd></dl>
+      </div>
+      <div class="receipt">
+        <h3>Invoice</h3><p>Paper cups</p>
+        <dl><dt>Cases</dt><dd>18</dd><dt>Per case</dt><dd>$16</dd><dt>Total</dt><dd>$288</dd></dl>
+      </div>
+    </div>
+    <div class="feedback" hidden id="feedback">
+      <h3 tabindex="-1" id="verdict"></h3>
+      <p>24 × $12 and 18 × $16 both equal $288. The invoice lists <strong>6 fewer cases</strong> at <strong>$4 more per case</strong>. Ask the supplier to confirm the count and price before paying.</p>
+      <div class="links"><a href="https://mountaindigitaltools.github.io/purchase-margin/">Try a free comparison</a><a href="https://payhip.com/b/3xaXB">Catalog &amp; Supplier · $9 on Payhip ↗</a>
+      <button id="again" class="link" type="button">Try again</button></div>
+    </div>
+  </section>
+
+  <div class="wrap" id="directory">
+    <p class="label">Explore Mountain</p>
+    <section class="route" id="play" aria-labelledby="play-heading">
+      <div><h2 id="play-heading">Play</h2><p>Choose a quick round.</p></div>
+      <ul>
+        <li><a href="https://mountaindigitaltools.itch.io/ares-ticker-ridge">Ares · Ticker Ridge ↗</a><p>Predict the next move, charge your radio and program a rival bot. Free on itch.io.</p></li>
+        <li><a href="https://www.roblox.com/games/108849756281849/Magnet-Pier">Magnet Pier ↗</a><p>Fish for robots and chase a jackpot with friends. Free Roblox beta for eligible players.</p></li>
+        <li><a href="https://mountaindigitaltools.github.io/csv-challenges.html">CSV puzzles</a><p>Find the wrong line in an order, invoice or inventory list. Three free rounds.</p></li>
+      </ul>
+    </section>
+    <section class="route" id="build" aria-labelledby="build-heading">
+      <div><h2 id="build-heading">Build</h2><p>Tools for game makers.</p></div>
+      <ul>
+        <li><a href="https://mountaindigitaltools.itch.io/jackpot-kit">Jackpot Kit ↗</a><p>Preview a reward animation for Roblox Studio. Free gallery, source from $7.</p></li>
+        <li><a href="https://mountaindigitaltools.itch.io/indie-playtest-bug-triage">Playtest &amp; Bug Triage ↗</a><p>Turn a confusing playtest moment into a bug you can reproduce. $9.</p></li>
+        <li><a href="https://mountaindigitaltools.itch.io/">All games &amp; creator tools ↗</a><p>Browse free samples, game planners and project kits on itch.io.</p></li>
+      </ul>
+    </section>
+    <section class="route" id="solve" aria-labelledby="solve-heading">
+      <div><h2 id="solve-heading">Solve</h2><p>Free browser tools.</p></div>
+      <ul>
+        <li><a href="#checker">CSV column checker</a><p>Spot missing, duplicated or reordered headers below.</p></li>
+        <li><a href="https://mountaindigitaltools.github.io/supplier-planning/">Supplier planner</a><p>Compare two quotes including shipping. Download a blank purchase order.</p></li>
+        <li><a href="https://mountaindigitaltools.github.io/duplicate-invoice-checker.html">Invoice checker</a><p>Find duplicate invoices and reconcile payments before you approve them.</p></li>
+      </ul>
+    </section>
+  </div>
+
+  <section id="checker" class="wrap check" aria-labelledby="check-title">
+    <p class="label">Free tool &nbsp; / &nbsp; Runs in your browser</p>
+    <h2 id="check-title">Check your CSV columns</h2>
+    <p>Paste only the first line of each CSV. Leave customer records out.</p>
+    <noscript>Enable JavaScript for the column checker. You can still compare the two rows by eye.</noscript>
+    <div class="pair">
+      <label>Template header<textarea autocomplete="off" spellcheck="false" id="target" maxlength="12000" placeholder="sku,product,price"></textarea></label>
+      <label>Export header<textarea autocomplete="off" spellcheck="false" id="actual" maxlength="12000" placeholder="sku,product,cost"></textarea></label>
+    </div>
+    <div class="buttons" id="tools" hidden>
+      <button type="button" id="run">Compare columns</button>
+      <button type="button" id="sample" class="secondary">Try an example</button>
+      <button type="button" id="reset" class="link">Clear</button>
+    </div>
+    <output aria-live="polite" id="result">Ready for two comma-separated rows.</output>
+    <p>Capital letters and spaces matter. Use double quotes around names containing commas. Matching headers tell you nothing about the values underneath.</p>
+  </section>
+
+  <section class="wrap library" aria-labelledby="library-title">
+    <h2 id="library-title">Practice with sample exports</h2>
+    <div class="shelves">
+      <div><h3>Buying &amp; inventory</h3>
+        <a href="https://mountaindigitaltools.github.io/sku-comparison/">Compare supplier costs by SKU</a>
+        <a href="https://mountaindigitaltools.github.io/reorder-point/">Calculate a reorder point</a>
+        <a href="https://mountaindigitaltools.github.io/supplier-negotiation/">Negotiate a price with freight</a>
+        <a href="https://mountaindigitaltools.github.io/purchase-margin/">Check an invoice and margin</a>
+        <a href="https://mountaindigitaltools.github.io/catalog-review/">Compare catalog exports</a>
+      </div>
+      <div><h3>Storefronts</h3>
+        <a href="https://mountaindigitaltools.github.io/shopify-purchase-order/">Shopify purchase orders</a>
+        <a href="https://mountaindigitaltools.github.io/woocommerce-sku-check/">WooCommerce price changes</a>
+        <a href="https://mountaindigitaltools.github.io/shopify-markdown.html">Check a Shopify markdown</a>
+        <a href="https://mountaindigitaltools.github.io/shopify-title.html">Missing Shopify title</a>
+        <a href="https://mountaindigitaltools.github.io/klaviyo-headers.html">Duplicate Klaviyo headers</a>
+      </div>
+      <div><h3>File checks</h3>
+        <a href="https://mountaindigitaltools.github.io/csv-workshop.html">CSV repair workshop</a>
+        <a href="https://mountaindigitaltools.github.io/supplier-cost.html">Find a cost increase</a>
+        <a href="https://mountaindigitaltools.github.io/orders200.html">Reconcile order lines</a>
+        <a href="https://mountaindigitaltools.github.io/invoices200.html">Match invoices to payments</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footerbar"><strong>Mountain Digital Tools</strong><a href="#top">Back to top ↑</a></div>
+    <div class="links">
+      <a href="https://payhip.com/MountainDigitalTools">Payhip store</a>
+      <a href="https://mountaindigitaltools.itch.io/">itch.io</a>
+      <a href="https://www.youtube.com/@MountainDigitalTools">YouTube</a>
+      <a href="https://www.tiktok.com/@mountaindigitaltools">TikTok</a>
+      <a href="https://www.pinterest.com/MountainDigitalTools/">Pinterest</a>
+      <a href="https://payhip.com/MountainDigitalTools/contact">Contact Mountain</a>
+      <a href="#help">Help &amp; privacy</a>
+    </div>
+    <details id="help" open><summary>Support, privacy &amp; development</summary>
+      <p>The checker and puzzle run in this tab. This page sets no cookies and sends no inputs to a server. Your host may log normal page requests. Clear the fields when you finish. Linked pages and stores have their own policies.</p>
+      <p>For help, share fictional examples only. Never send private records or payment details. Mountain Digital Tools uses substantial AI assistance for code and documentation. The project owner is responsible for releases.</p>
+    </details>
+  </div>
+</footer>
+</body>
+</html>
