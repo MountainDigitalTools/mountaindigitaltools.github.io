@@ -19,7 +19,7 @@
 <header class="wrap bar">
   <a class="brand" href="#top"><img src="mark.svg" alt="" width="48" height="42">Mountain<span>Digital Tools</span></a>
   <nav aria-label="Shortcuts">
-    <a href="#challenge">$288 challenge</a>
+    <a href="#challenge" aria-label="$288 challenge · Café invoice">$288 challenge</a>
     <a href="#directory">All tools</a>
     <a class="quick" href="#checker">CSV checker <span aria-hidden="true">↘</span></a>
   </nav>
@@ -55,7 +55,7 @@
     </a>
   </nav>
 
-  <section id="challenge" class="wrap challenge" aria-labelledby="puzzle-title">
+  <section id="challenge" class="wrap challenge" aria-labelledby="puzzle-title" tabindex="-1">
     <div class="prompt">
       <p class="label"><span aria-hidden="true">★</span> Café challenge &nbsp; / &nbsp; 30 sec</p>
       <h2 id="puzzle-title">Would you pay<br> this $288 invoice?</h2>
@@ -64,8 +64,12 @@
         <button id="hold" type="button">Flag a mismatch</button>
         <button id="pay" type="button" class="secondary">Approve it</button>
       </div>
-      <details id="fallback"><summary>Check your answer</summary><p>Flag it. Six cases are missing and each invoiced case costs $4 more. Confirm quantities and pricing with the supplier.</p>
-        <a href="https://payhip.com/b/3xaXB">Catalog &amp; Supplier · $9 on Payhip</a></details>
+      <details id="fallback">
+        <summary>Check your answer</summary>
+        <p>Flag it. The invoice lists six fewer cases at $4 more per case. Ask the supplier to confirm the count and price before paying.</p>
+        <p>More than one row to check? Compare your order and invoice offline. Flag quantity and cost changes even when the totals match.</p>
+        <a href="https://payhip.com/b/3xaXB">See Catalog &amp; Supplier on Payhip · $9</a>
+      </details>
     </div>
     <div class="slips">
       <div class="receipt">
@@ -80,7 +84,8 @@
     <div class="feedback" hidden id="feedback">
       <h3 tabindex="-1" id="verdict"></h3>
       <p>24 × $12 and 18 × $16 both equal $288. The invoice lists <strong>6 fewer cases</strong> at <strong>$4 more per case</strong>. Ask the supplier to confirm the count and price before paying.</p>
-      <div class="links"><a href="https://mountaindigitaltools.github.io/purchase-margin/">Try a free comparison</a><a href="https://payhip.com/b/3xaXB">Catalog &amp; Supplier · $9 on Payhip ↗</a>
+      <p>More than one row to check? Compare your order and invoice offline. Flag quantity and cost changes even when the totals match.</p>
+      <div class="links"><a href="https://mountaindigitaltools.github.io/purchase-margin/">Try a free comparison</a><a href="https://payhip.com/b/3xaXB">See Catalog &amp; Supplier on Payhip · $9</a>
       <button id="again" class="link" type="button">Try again</button></div>
     </div>
   </section>
@@ -106,6 +111,7 @@
     <section class="route" id="solve" aria-labelledby="solve-heading">
       <div><h2 id="solve-heading">Solve</h2><p>Free browser tools.</p></div>
       <ul>
+        <li class="cafe"><a href="#challenge">Would you pay this $288 invoice?</a><span class="label">Café challenge · 30 sec</span></li>
         <li><a href="#checker">CSV column checker</a><p>Spot missing, duplicated or reordered headers below.</p></li>
         <li><a href="https://mountaindigitaltools.github.io/supplier-planning/">Supplier planner</a><p>Compare two quotes including shipping. Download a blank purchase order.</p></li>
         <li><a href="https://mountaindigitaltools.github.io/duplicate-invoice-checker.html">Invoice checker</a><p>Find duplicate invoices and reconcile payments before you approve them.</p></li>

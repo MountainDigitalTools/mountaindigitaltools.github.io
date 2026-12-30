@@ -15,6 +15,7 @@
     choices.hidden = true;
     feedback.hidden = false;
     puzzle.classList.add('revealed');
+    feedback.scrollIntoView({block:'nearest'});
     verdict.focus();
   }
   find('hold').addEventListener('click', reveal);
