@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1920" height="1080" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Magnet Pier — First Pull</title>
+  <desc id="desc">An orange Angry Toaster breaks through the blue water, two crooked slices flying toward a red horseshoe magnet.</desc>
+  <defs>
+    <radialGradient id="sky" cx=".41" cy=".55" r=".7">
+      <stop stop-color="#fcffda"/><stop offset=".44" stop-color="#74fff7"/><stop offset="1" stop-color="#1396f8"/>
+    </radialGradient>
+    <linearGradient id="water" x2=".28" y2="1">
+      <stop stop-color="#13ede1"/><stop offset=".39" stop-color="#00a7ed"/><stop offset="1" stop-color="#173aa6"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".23" y2="1">
+      <stop stop-color="#ffbc39"/><stop offset=".37" stop-color="#fa6b43"/><stop offset="1" stop-color="#f53822"/>
+    </linearGradient>
+    <linearGradient id="screen" x2=".15" y2="1">
+      <stop stop-color="#07112e"/><stop offset="1" stop-color="#0d315b"/>
+    </linearGradient>
+    <linearGradient id="pole" x2="0" y2="1">
+      <stop stop-color="#ff7a42"/><stop offset=".5" stop-color="#ff323d"/><stop offset="1" stop-color="#df1336"/>
+    </linearGradient>
+    <linearGradient id="chrome">
+      <stop stop-color="#eefaff"/><stop offset=".47" stop-color="white"/><stop offset="1" stop-color="#69bce8"/>
+    </linearGradient>
+    <g id="drop" stroke="none">
+      <path fill="#36eaff" d="M0 0Q-49-50-24-70Q20-93 0 0"/>
+      <path fill="white" d="M-8-23Q-42-66-15-66Q-6-65-8-23"/>
+    </g>
+    <g id="toast" stroke="#191329" stroke-width="14" stroke-linejoin="round">
+      <path d="M-92 0V-139L-70-149H89V0Z" fill="#864326"/>
+      <path d="M-72 0V-148H90V0" fill="#c36629"/>
+      <path d="M-53-7V-126H70V-7" stroke="none" fill="#ffdb86"/>
+      <path d="M-54-126H72L58-110H-44V-37L-54-30" fill="#fff7cc" stroke="none"/>
+      <path d="M-28-88h16v18h-16zM22-55h14v12H22zM30-104h21v17H30z" stroke="none" fill="#e9a055"/>
+    </g>
+    <g id="arm" stroke="#111833" stroke-linejoin="round">
+      <path d="M-28 3H28V135H-28Z" fill="#415774" stroke-width="15"/>
+      <path d="M-15 0V127" stroke="#9cb6d7" stroke-width="12"/>
+      <circle r="63" fill="#24304b" stroke-width="15"/>
+      <circle r="40" fill="#ffd253" stroke-width="10"/>
+      <path d="M-22 6L6-22" fill="none" stroke="#e79421" stroke-width="12"/>
+      <circle cy="146" r="62" fill="#d2312b" stroke-width="15"/>
+      <circle cy="136" r="52" fill="url(#orange)" stroke="none"/>
+      <path d="M-30 126Q-20 102 4 103" stroke="#fffba5" stroke-width="16" fill="none"/>
+    </g>
+    <path id="glint" fill="#fffebe" d="M0-44L9-11 36 0 10 9 0 43-10 9-35 0-9-9Z"/>
+  </defs>
+
+  <!-- Converging horizon and the breakwater beyond the catch. -->
+  <path fill="url(#sky)" d="M0 0H1280V720H0Z"/>
+  <path fill="white" opacity=".34" d="M525 284L23 0H133Z M525 284L411 0H459Z M525 284L657 0H745Z M525 284L1048 0H1150Z M525 284L1280 99V161Z M525 284L1280 335V389Z M525 284L0 462V425Z M525 284L0 271V230Z"/>
+  <path fill="white" d="M0 370V337H31V303H107V330H150V350H191V370Z M1058 107H1108V73H1141V54H1220V86H1253V110H1280V143H1058Z"/>
+  <path fill="#5988bf" d="M0 463V421H222V448H320V478H0Z"/>
+  <path fill="#163f7c" d="M0 467V431H222V448H320V478H0Z"/>
+  <g fill="#28457f">
+    <path d="M27 446V403H50V446H166V402H189V446Z"/>
+    <path d="M61 430L77 299H124L140 430Z" fill="#ecfeff"/>
+    <path d="M68 371H132L137 401H64Z M74 318H125L129 347H70Z" fill="#f84c43"/>
+    <path d="M60 320V308H69V273H132V308H141V320Z M57 272L101 239 145 272Z"/>
+    <path d="M81 282H120V305H81Z" fill="#fff68b"/>
+  </g>
+  <path fill="url(#water)" d="M0 456H1280V720H0Z"/>
+  <path fill="#cafffb" d="M0 459H1280V466H0Z M21 486H207L193 492H36Z M0 543H241L201 555H0Z M1020 508L1280 497V507Z"/>
+  <path fill="#1673cc" d="M0 617L524 574 130 651 398 645 267 720H0Z M0 561H151L71 570H0Z"/>
+  <path fill="#fff" d="M68 668L299 622 150 666 187 669 0 698Z M1171 446Q1244 342 1291 336L1232 443 1292 407V605H1167Z"/>
+  <path fill="#46edff" d="M1039 588L1246 382 1187 509 1290 418V645Z"/>
+
+  <!-- White-hot magnetic impact, framed by angular speed spikes. -->
+  <path fill="#ffc500" d="M210 460L364 329 121 238 372 227 322 25 494 127 539-46 585 118 798-31 674 147 842 119 614 274 771 471 536 367 465 575 444 369Z"/>
+  <path fill="#fff680" d="M308 404L413 306 211 253 424 241 368 85 512 183 536 14 564 175 718 58 615 204 748 167 557 288 652 422 518 327 468 467 457 329Z"/>
+  <path fill="#fff" d="M317 349L445 275 247 247 473 222 417 126 518 194 538 80 555 213 646 138 594 229 670 214 525 303 474 382 476 296Z"/>
+
+  <!-- Short U magnet with hard white poles and a visible wound cable. -->
+  <g transform="translate(449 268) rotate(-54) scale(.89)" stroke="#121933" stroke-linejoin="round" stroke-width="17">
+    <path d="M-15-280V-636H24V-280Z" fill="#324668"/>
+    <path d="M-13-324L20-342M-13-367L20-385M-13-410L20-428" stroke="#ffcc4b" stroke-width="17"/>
+    <path d="M-53-241V-292H54V-241" fill="#6b7a9a"/>
+    <path d="M-166 9V-241H166L198-209V8L166 35H61L32 5V-119H-38V0L-70 29H-166Z" fill="#9a1539"/>
+    <path d="M-165 4V-243H164V4H61V-144H-64V4Z" fill="url(#pole)"/>
+    <path d="M-144-107V-220H141" fill="none" stroke="#ffae67" stroke-width="13"/>
+    <path d="M-64-50L-36-26V32H-142L-164 4 M63 0L84 30H188V-31L164-59" fill="#69bae9"/>
+    <path d="M-166-68H-63V4H-166Z M61-68H164V4H61Z" fill="url(#chrome)" stroke-width="14"/>
+    <path d="M-145-53H-128V-13H-145Z M78-53H95V-13H78Z" stroke="none" fill="white"/>
+    <circle cy="-194" r="31" fill="#ffed65" stroke-width="14"/>
+  </g>
+
+  <!-- Angry Toaster. The shell, visor, dual toast and metal joints follow robot(1,1). -->
+  <g transform="translate(801 412) rotate(-13) scale(.97)" stroke="#111831" stroke-linejoin="round">
+    <path d="M-166 131H-95V233H-166Z M97 131H168V228H97Z" fill="#415774" stroke-width="17"/>
+    <path d="M-237 214H-75V303H-237Z M63 204H225V293H63Z" fill="url(#orange)" stroke-width="17"/>
+    <path d="M-240 282H-75 M59 272H225" stroke-width="26"/>
+    <use xlink:href="#arm" transform="translate(271 3) rotate(-43)"/>
+    <path d="M-293-171L-216-204H282V148L213 182H-293Z" fill="#ae2430" stroke-width="19"/>
+    <path d="M-293-170L-216-208H281L212-164Z" fill="#ffb44d" stroke-width="16"/>
+    <path d="M-248-183H-40 M-2-183H208" fill="none" stroke-width="19"/>
+    <use xlink:href="#toast" transform="translate(-148 -177) rotate(-8) scale(1 .82)"/>
+    <use xlink:href="#toast" transform="translate(105 -183) rotate(7)"/>
+    <path d="M-293-164H216V180H-293Z" fill="url(#orange)" stroke-width="18"/>
+    <path d="M-271 89V-143H195" stroke="#ffc85a" stroke-width="13" fill="none"/>
+    <path d="M235-153L263-172V100L235 116Z" stroke="none" fill="#dc3823"/>
+    <path d="M-295 142H215L283 107V152L212 192H-295Z" fill="#273757" stroke-width="16"/>
+    <rect x="-263" y="-116" width="451" height="222" fill="#384366" stroke-width="13"/>
+    <rect x="-242" y="-96" width="411" height="182" fill="url(#screen)" stroke-width="9"/>
+    <path d="M-235 72V-91H-127L-212 72Z M112 77L157-7V77Z" fill="#245277" stroke="none"/>
+    <path d="M-149-62H-98V35H-149Z M23-62H74V35H23Z M-69 9H-8V29H-69Z" fill="#8afff0" stroke="none"/>
+    <path d="M-142-45H-118V12H-142Z M30-41H54V12H30Z" fill="white" stroke="none"/>
+    <path d="M-187-89L-65-40 M115-89L-6-40" stroke="#04091b" stroke-width="32"/>
+    <path d="M-188 45H-144 M68 45H112" fill="none" stroke="#ff8992" stroke-width="17"/>
+    <use xlink:href="#arm" transform="translate(-303 8) rotate(69)"/>
+  </g>
+  <path fill="#fffadc" d="M338 387L436 352 403 321 568 329 448 349 467 371Z M518 99L592 72 563 123 661 130 527 156 551 100Z"/>
+  <use xlink:href="#glint" transform="translate(1164 156) scale(1.28)"/>
+  <use xlink:href="#glint" transform="translate(1120 207) scale(.52)"/>
+  <use xlink:href="#glint" transform="translate(213 390) scale(.77)"/>
+  <!-- Curled foam in front of the feet. -->
+  <path d="M185 720Q457 629 232 468Q354 477 418 594L403 527Q520 588 559 647L578 618Q666 680 788 693L748 657Q945 696 1052 606L1019 667Q1123 666 1198 552L1192 614Q1244 607 1280 541V720Z" fill="white"/>
+  <path d="M224 720Q501 648 288 491L479 660 452 590Q623 718 786 715L868 692 972 705 1147 639 1111 686 1280 598V720Z" fill="#44ecfa"/>
+  <path d="M274 720L398 668 420 698 530 683 656 720Z M958 720L1280 651V720Z" fill="#1283ea"/>
+  <use xlink:href="#drop" transform="translate(300 454) rotate(-10)"/>
+  <use xlink:href="#drop" transform="translate(363 503) scale(.62)"/>
+  <use xlink:href="#drop" transform="translate(170 575) rotate(-40) scale(1.2)"/>
+  <use xlink:href="#drop" transform="translate(1199 353) rotate(43) scale(1.34)"/>
+  <use xlink:href="#drop" transform="translate(1183 283) rotate(27) scale(.74)"/>
+</svg>

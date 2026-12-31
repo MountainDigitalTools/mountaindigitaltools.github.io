@@ -16,3 +16,4 @@ https://mountaindigitaltools.github.io/supplier-negotiation/
 https://mountaindigitaltools.github.io/shopify-purchase-order/
 https://mountaindigitaltools.github.io/woocommerce-sku-check/
 https://mountaindigitaltools.github.io/sku-comparison/
+https://mountaindigitaltools.github.io/magnet-pier/
