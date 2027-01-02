@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://mountaindigitaltools.github.io/">
   <meta name="google-site-verification" content="lTQckvGPxdTs6QeNC-Kfx7EQG4EZgxy1PHgku1BYUjI"><meta name="msvalidate.01" content="3E8A60576AF982E951053E0691E3374A">
   <title>Mountain Digital Tools | Free games, creator kits and CSV checker</title>
-  <meta name="description" content="Play a radio duel, prototype a game or solve the $288 invoice puzzle. Compare CSV columns in your browser with no file upload.">
+  <meta name="description" content="Play Crush Shift Stackhouse free in your browser, build a game or try the $288 café invoice puzzle. Compare CSV columns without uploading a file.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="mountain.css">
   <script src="columns.js" defer></script>
@@ -28,7 +28,7 @@
   <div class="panorama">
     <div class="wrap intro">
       <h1>Pick your path.</h1>
-      <p>Play a game, make one of your own, or solve a real-world puzzle.</p>
+      <p>Play <a href="https://mountaindigitaltools.itch.io/crush-shift-stackhouse">Crush Shift Stackhouse</a> for free, make a game, or try the <a href="#challenge">$288 invoice puzzle</a>.</p>
     </div>
   </div>
   <nav class="wrap paths" aria-label="Choose a path">
@@ -59,7 +59,7 @@
     <div class="prompt">
       <p class="label"><span aria-hidden="true">★</span> Café challenge &nbsp; / &nbsp; 30 sec</p>
       <h2 id="puzzle-title">Would you pay<br> this $288 invoice?</h2>
-      <p>You ordered paper cups for your café. Both totals match. Check the slips before you decide.</p>
+      <p>Check the slips for your café’s paper cups. Choose an answer to see the math.</p>
       <div class="choices" id="choices" hidden>
         <button id="hold" type="button">Flag a mismatch</button>
         <button id="pay" type="button" class="secondary">Approve it</button>
@@ -67,8 +67,11 @@
       <details id="fallback">
         <summary>Check your answer</summary>
         <p>Flag it. The invoice lists six fewer cases at $4 more per case. Ask the supplier to confirm the count and price before paying.</p>
-        <p>More than one row to check? Compare your order and invoice offline. Flag quantity and cost changes even when the totals match.</p>
-        <a href="https://payhip.com/b/3xaXB">See Catalog &amp; Supplier on Payhip · $9</a>
+        <p>Compare your own order and invoice CSVs offline to spot changes in quantity and unit price.</p>
+        <div class="links">
+          <a class="offer" href="https://payhip.com/b/3xaXB">See Catalog &amp; Supplier on Payhip · $9</a>
+          <a href="https://mountaindigitaltools.github.io/purchase-margin/">Try a free comparison</a>
+        </div>
       </details>
     </div>
     <div class="slips">
@@ -84,9 +87,12 @@
     <div class="feedback" hidden id="feedback">
       <h3 tabindex="-1" id="verdict"></h3>
       <p>24 × $12 and 18 × $16 both equal $288. The invoice lists <strong>6 fewer cases</strong> at <strong>$4 more per case</strong>. Ask the supplier to confirm the count and price before paying.</p>
-      <p>More than one row to check? Compare your order and invoice offline. Flag quantity and cost changes even when the totals match.</p>
-      <div class="links"><a href="https://mountaindigitaltools.github.io/purchase-margin/">Try a free comparison</a><a href="https://payhip.com/b/3xaXB">See Catalog &amp; Supplier on Payhip · $9</a>
-      <button id="again" class="link" type="button">Try again</button></div>
+      <p>Compare your own order and invoice CSVs offline to spot changes in quantity and unit price.</p>
+      <div class="links">
+        <a class="offer" href="https://payhip.com/b/3xaXB">See Catalog &amp; Supplier on Payhip · $9</a>
+        <a href="https://mountaindigitaltools.github.io/purchase-margin/">Try a free comparison</a>
+        <button id="again" class="link" type="button">Try again</button>
+      </div>
     </div>
   </section>
 
@@ -95,6 +101,12 @@
     <section class="route" id="play" aria-labelledby="play-heading">
       <div><h2 id="play-heading">Play</h2><p>Choose a quick round.</p></div>
       <ul>
+        <li class="featured stackhouse">
+          <div><a href="https://mountaindigitaltools.itch.io/crush-shift-stackhouse">Play Crush Shift Stackhouse ↗</a>
+            <p>Stack a can, a melon and a TV. Hit CRUSH. Can you find all nine secret mixes?</p>
+          </div>
+          <span class="label">Free browser game · itch.io</span>
+        </li>
         <li><a href="https://mountaindigitaltools.itch.io/ares-ticker-ridge">Ares · Ticker Ridge ↗</a><p>Predict the next move, charge your radio and program a rival bot. Free on itch.io.</p></li>
         <li><a href="https://www.roblox.com/games/108849756281849/Magnet-Pier">Magnet Pier ↗</a><p>Free robot fishing on Roblox (16+). <a href="/magnet-pier/">See how to play</a></p></li>
         <li><a href="https://mountaindigitaltools.github.io/csv-challenges.html">CSV puzzles</a><p>Find the wrong line in an order, invoice or inventory list. Three free rounds.</p></li>
@@ -111,7 +123,7 @@
     <section class="route" id="solve" aria-labelledby="solve-heading">
       <div><h2 id="solve-heading">Solve</h2><p>Free browser tools.</p></div>
       <ul>
-        <li class="cafe"><a href="#challenge">Would you pay this $288 invoice?</a><span class="label">Café challenge · 30 sec</span></li>
+        <li class="featured cafe"><a href="#challenge">Would you pay this $288 invoice?</a><span class="label">Café challenge · 30 sec</span></li>
         <li><a href="#checker">CSV column checker</a><p>Spot missing, duplicated or reordered headers below.</p></li>
         <li><a href="https://mountaindigitaltools.github.io/supplier-planning/">Supplier planner</a><p>Compare two quotes including shipping. Download a blank purchase order.</p></li>
         <li><a href="https://mountaindigitaltools.github.io/duplicate-invoice-checker.html">Invoice checker</a><p>Find duplicate invoices and reconcile payments before you approve them.</p></li>

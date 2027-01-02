@@ -66,12 +66,18 @@ button:hover,.bar .quick:hover{background:#246352;text-decoration:none}
 .feedback p{max-width:75ch;margin-block:10px}
 .links{gap:6px 24px}
 .links a,.shelves a{padding-block:7px}
+.links .offer{background:var(--ink);color:white;border-radius:.72rem;padding:12px 16px;line-height:1.4;text-decoration:none;text-wrap:balance}
+.links .offer:hover{background:#246352;text-decoration:underline}
 #directory,.library{padding:68px 0 48px}
 #directory>.label{margin-bottom:16px;color:var(--green)}
 .route{display:grid;grid-template-columns:1fr 3.25fr;gap:26px;border-top:1px solid var(--line);padding:34px 0}
 .route:target h2{color:#9a411c}
 .route ul,.shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:0}
-.route .cafe{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;background:#ffe6b9;border:1px solid #e5c081;border-radius:14px;padding:16px 20px}
+.route .featured{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;border:1px solid;border-radius:14px;padding:16px 20px}
+.route .cafe{background:#ffe6b9;border-color:#e5c081}
+.route .stackhouse{background:#ece9ff;border-color:#c6beee}
+.stackhouse>div{flex:1 1 26rem}
+.stackhouse .label{color:#493d80}
 .route p{color:var(--muted);margin-top:6px}
 .route a{font-size:1.12rem;line-height:1.35}
 .check{background:var(--soft);padding:clamp(24px,4vw,55px);border-radius:22px}
